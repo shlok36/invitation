@@ -1,1457 +1,1133 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Ayushi &amp; Mayank — Post-Wedding Reception</title>
 
-  <!-- Safe non-blocking Google Fonts with graceful system serif/cursive fallbacks -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
+  <script>
+    // Custom royal crimson, warm ivory, and antique gold palette
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crimson: {
+              950: '#2A060D',
+              900: '#4A0E17',
+              800: '#641522',
+              700: '#7D1D2D',
+            },
+            ivory: {
+              50: '#FDFBF7',
+              100: '#FAF5EC',
+              200: '#F2E7D5',
+            },
+            gold: {
+              200: '#F5E3B3',
+              300: '#E5C67B',
+              400: '#D4AF37',
+              500: '#B59024',
+              600: '#8F6E14',
+            }
+          },
+          fontFamily: {
+            script: ['"Pinyon Script"', 'cursive'],
+            cinzel: ['"Cinzel"', 'serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
-    :root {
-      --bg-ivory: #FAF3E8;
-      --crimson-deep: #2D040C;
-      --crimson-main: #5C0A1A;
-      --crimson-accent: #8E1B26;
-      --gold-light: #F6E27A;
-      --gold-mid: #D4AF37;
-      --gold-dark: #AA7C11;
-      --text-ink: #2E1918;
-      --text-muted: #6C4E4B;
-    }
-
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    body {
+      background-color: #FDFBF7;
+      color: #4A0E17;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
       margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      background-color: #E7DCCB;
-      color: var(--text-ink);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      font-size: 15px;
-      line-height: 1.65;
-      overflow-x: hidden;
-      scroll-behavior: smooth;
     }
 
-    .font-script {
-      font-family: 'Pinyon Script', 'Great Vibes', 'Brush Script MT', cursive;
-      font-weight: 400;
-    }
-
-    .font-display-regal {
-      font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
-    }
-
-    .font-serif-royal {
-      font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-      line-height: 1.55;
-    }
-
-    .font-ui {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      line-height: 1.6;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      background-color: #E7DCCB;
-      color: var(--text-ink);
-      font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-      overflow-x: hidden;
-      scroll-behavior: smooth;
-    }
-
-    .font-script {
-      font-family: 'Great Vibes', 'Brush Script MT', 'Apple Chancery', cursive;
-    }
-
-    .font-serif-royal {
-      font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-    }
-
-    .font-ui {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-
-    /* Tactile Ivory Paper Background */
-    .paper-texture {
-      background-color: var(--bg-ivory);
-      background-image:
-        radial-gradient(rgba(212, 175, 55, 0.1) 1px, transparent 0),
-        radial-gradient(rgba(92, 10, 26, 0.05) 1px, transparent 0);
-      background-size: 26px 26px;
-      background-position: 0 0, 13px 13px;
-    }
-
-    /* Main Mobile-First Container */
-    .invitation-shell {
-      width: 100%;
-      max-width: 440px;
-      min-height: 100vh;
-      margin: 0 auto;
-      position: relative;
-      box-shadow: 0 24px 60px -12px rgba(45, 4, 12, 0.35);
-      overflow-x: hidden;
-    }
-
-    /* ================= CURTAIN OVERLAY (z-index: 50) ================= */
-    #curtainOverlay {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      display: flex;
-      justify-content: center;
-      pointer-events: auto;
-      transition: visibility 0.1s linear 1.2s;
-    }
-
-    #curtainOverlay.opened {
-      pointer-events: none;
-      visibility: hidden;
-    }
-
-    .curtain-viewport {
-      width: 100%;
-      max-width: 440px;
-      height: 100%;
-      position: relative;
-      display: flex;
-      overflow: hidden;
-    }
-
-    .curtain-panel {
-      width: 50%;
-      height: 100%;
-      position: relative;
-      background: linear-gradient(160deg, #5C0A1A 0%, #3E0611 55%, #2D040C 100%);
-      transition: transform 1.15s cubic-bezier(0.77, 0, 0.175, 1);
-      box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.45);
-    }
-
-    .curtain-panel.left {
-      border-right: 1.5px solid rgba(246, 226, 122, 0.55);
-    }
-
-    .curtain-panel.right {
-      border-left: 1.5px solid rgba(246, 226, 122, 0.55);
-    }
-
-    #curtainOverlay.opened .curtain-panel.left {
-      transform: translateX(-100%);
-    }
-
-    #curtainOverlay.opened .curtain-panel.right {
-      transform: translateX(100%);
-    }
-
-    .curtain-center-ui {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      text-align: center;
-      transition: opacity 0.45s ease, transform 0.45s ease;
-    }
-
-    #curtainOverlay.opened .curtain-center-ui {
-      opacity: 0;
-      transform: scale(0.92);
-      pointer-events: none;
-    }
-
-    .curtain-seam {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 2px;
-      transform: translateX(-50%);
-      background: linear-gradient(to bottom, transparent, #D4AF37 18%, #F6E27A 50%, #D4AF37 82%, transparent);
-      opacity: 0.65;
-      pointer-events: none;
-    }
-
-    /* Gold & Crimson Wax Seal */
-    .wax-seal-btn {
-      position: relative;
-      width: 146px;
-      height: 146px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 32% 28%, #FCE99F 0%, #D4AF37 42%, #9B2335 80%, #5C0A1A 100%);
-      border: 3px solid #F6E27A;
-      box-shadow:
-        0 14px 32px rgba(0, 0, 0, 0.55),
-        inset 0 3px 8px rgba(255, 255, 255, 0.65),
-        inset 0 -5px 10px rgba(45, 4, 12, 0.7),
-        0 0 0 8px rgba(212, 175, 55, 0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      animation: sealGlow 2.4s infinite ease-in-out;
-      transition: transform 0.2s ease;
-    }
-
-    .wax-seal-btn:active {
-      transform: scale(0.94);
-    }
-
-    .wax-seal-ring {
-      width: 122px;
-      height: 122px;
-      border-radius: 50%;
-      border: 1.5px dashed rgba(255, 248, 220, 0.85);
-      background: radial-gradient(circle, rgba(92, 10, 26, 0.85) 0%, rgba(45, 4, 12, 0.94) 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 10px;
-    }
-
-    @keyframes sealGlow {
-      0%, 100% {
-        box-shadow:
-          0 14px 32px rgba(0, 0, 0, 0.55),
-          inset 0 3px 8px rgba(255, 255, 255, 0.65),
-          inset 0 -5px 10px rgba(45, 4, 12, 0.7),
-          0 0 0 6px rgba(212, 175, 55, 0.22);
-      }
-      50% {
-        box-shadow:
-          0 18px 40px rgba(0, 0, 0, 0.65),
-          inset 0 3px 8px rgba(255, 255, 255, 0.75),
-          inset 0 -5px 10px rgba(45, 4, 12, 0.75),
-          0 0 0 15px rgba(246, 226, 122, 0.14);
-      }
-    }
-
-    /* ================= HERO ROYAL CRIMSON CARD ================= */
-    .hero-card {
-      background: linear-gradient(165deg, #5C0A1A 0%, #420612 52%, #2D040C 100%);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .gold-shimmer-text {
-      background: linear-gradient(135deg, #FFF3B0 0%, #F6E27A 45%, #D4AF37 78%, #FFF0A5 100%);
+    /* Regal Gold Foil Text with iOS Safari Fallback */
+    .gold-gradient-text {
+      color: #F5E3B3;
+      background: linear-gradient(135deg, #FCE7A6 0%, #D4AF37 45%, #F6E09E 70%, #B88A1E 100%);
       -webkit-background-clip: text;
       background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.45));
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 4px 18px rgba(212, 175, 55, 0.22);
     }
 
-    /* Fallback if background-clip:text isn't supported */
     @supports not (-webkit-background-clip: text) {
-      .gold-shimmer-text {
-        color: #F6E27A;
+      .gold-gradient-text {
+        background: none;
+        color: #F5E3B3;
       }
     }
 
-    /* ================= MARQUEE RIBBON ================= */
-    .marquee-ribbon {
-      background: linear-gradient(90deg, #F3E2D2 0%, #FAF0E4 50%, #F3E2D2 100%);
-      border-top: 1px solid rgba(212, 175, 55, 0.45);
-      border-bottom: 1px solid rgba(212, 175, 55, 0.45);
-      transform: rotate(-1.4deg) scale(1.03);
-      overflow: hidden;
-      white-space: nowrap;
+    .royal-card-bg {
+      background: radial-gradient(circle at 50% 25%, #631420 0%, #4A0E17 55%, #2E070D 100%);
     }
 
+    /* Curtain Opening Transition */
+    #curtainOverlay {
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+    #curtainOverlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #leftCurtain, #rightCurtain {
+      transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    #curtainOverlay.opened #leftCurtain {
+      transform: translateX(-102%);
+    }
+    #curtainOverlay.opened #rightCurtain {
+      transform: translateX(102%);
+    }
+    #sealContainer {
+      transition: transform 0.5s ease, opacity 0.5s ease;
+    }
+    #curtainOverlay.opened #sealContainer {
+      transform: scale(1.25);
+      opacity: 0;
+    }
+
+    /* Wax Seal Styling & Pulse */
+    .wax-seal {
+      background: radial-gradient(circle at 32% 28%, #D4AF37 0%, #A97C18 65%, #755209 100%);
+      box-shadow:
+        0 14px 35px rgba(0, 0, 0, 0.55),
+        inset 0 2px 6px rgba(255, 248, 214, 0.65),
+        inset 0 -4px 10px rgba(66, 43, 3, 0.65);
+      animation: pulseSeal 2.6s infinite ease-in-out;
+    }
+    @keyframes pulseSeal {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.045); }
+    }
+
+    /* Bokeh Sparkles */
+    .bokeh-dot {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(246, 224, 158, 0.85) 0%, rgba(212, 175, 55, 0) 70%);
+      pointer-events: none;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      20% { opacity: 0.7; }
+      80% { opacity: 0.5; }
+      100% { transform: translateY(-220px) scale(1.2); opacity: 0; }
+    }
+
+    /* Marquee */
     .marquee-track {
-      display: inline-flex;
-      animation: marqueeRun 24s linear infinite;
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
     }
-
-    @keyframes marqueeRun {
+    @keyframes marqueeScroll {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
 
-    /* ================= REALISTIC GOLD-FOIL SCRATCH CARD ================= */
-    .scratch-box {
+    /* Scratch Card Surface & iPhone Safari Touch Lock */
+    #scratchWrapper {
       position: relative;
-      width: 100%;
-      max-width: 326px;
-      height: 184px;
-      margin: 0 auto;
-      border-radius: 18px;
-      overflow: hidden;
-      background: #FFFDF8;
-      border: 2px solid rgba(212, 175, 55, 0.65);
-      box-shadow:
-        0 14px 30px rgba(45, 4, 12, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
       user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
     }
-
     #scratchCanvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 10;
-      cursor: grab;
+      border-radius: 1rem;
+      cursor: crosshair;
       touch-action: none;
-      transition: opacity 0.65s ease, transform 0.65s ease;
+      z-index: 10;
+      transition: opacity 0.65s ease;
     }
-
-    #scratchCanvas.revealed {
-      opacity: 0;
-      transform: scale(1.03);
-      pointer-events: none;
-    }
-
-    #flakeCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 15;
-      pointer-events: none;
-    }
-
     #coinIndicator {
       position: absolute;
       width: 34px;
       height: 34px;
-      border-radius: 50%;
-      z-index: 20;
-      pointer-events: none;
-      transform: translate(-50%, -50%);
-      background: radial-gradient(circle at 30% 30%, #FFF7D6 0%, #F6E27A 35%, #D4AF37 75%, #AA7C11 100%);
-      border: 1.5px solid #FFF3C4;
-      box-shadow: 0 5px 12px rgba(45, 4, 12, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, #FFF4C8, #D4AF37 65%, #8C6810);
+      border: 1.5px solid #FFF7D6;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      color: #4A0E17;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 700;
-      font-size: 14px;
-      color: #5C3B08;
+      pointer-events: none;
+      z-index: 20;
+      transform: translate(-50%, -50%);
       opacity: 0;
-      transition: opacity 0.15s ease, transform 0.1s ease;
+      transition: opacity 0.15s ease;
     }
 
-    #coinIndicator.visible {
-      opacity: 1;
+    /* Celebration Pop Spring, Glow & Toast Animations */
+    @keyframes popCelebration {
+      0% { transform: scale(1); box-shadow: 0 10px 25px rgba(74, 14, 23, 0.12); }
+      35% { transform: scale(1.055); box-shadow: 0 0 0 6px rgba(212, 175, 55, 0.45), 0 24px 52px rgba(212, 175, 55, 0.55); }
+      68% { transform: scale(0.985); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.3), 0 16px 36px rgba(212, 175, 55, 0.35); }
+      100% { transform: scale(1); box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.35), 0 14px 32px rgba(74, 14, 23, 0.16); }
+    }
+    .celebrate-card-pop {
+      animation: popCelebration 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    #coinIndicator.pressing {
-      transform: translate(-50%, -50%) scale(0.86) rotate(-12deg);
+    @keyframes toastPopIn {
+      0% { opacity: 0; transform: translate(-50%, 18px) scale(0.78); }
+      60% { opacity: 1; transform: translate(-50%, -4px) scale(1.06); }
+      100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+    .celebration-toast-show {
+      animation: toastPopIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .foil-flake {
+      position: absolute;
+      width: 6px;
+      height: 4px;
+      background: linear-gradient(135deg, #FCE7A6, #C89B2B);
+      border-radius: 1px;
+      pointer-events: none;
+      z-index: 25;
+      animation: flakeFall 0.65s ease-out forwards;
+    }
+    @keyframes flakeFall {
+      0% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--dx, 0px), 42px) rotate(160deg); }
+    }
+
+    /* Photo Slide Transition */
+    #galleryImg {
+      transition: opacity 0.45s ease, transform 0.6s ease;
     }
   </style>
 </head>
-<body>
+<body class="antialiased selection:bg-gold-300 selection:text-crimson-900">
 
-  <!-- Background Audio Element (Leja.mp3) -->
+  <!-- Full-Screen Built-In HTML5 Canvas Confetti & Sparkle Overlay -->
+  <canvas id="confettiOverlay" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+  <!-- Celebratory Pop-Up Banner -->
+  <div id="celebrationToast"
+    class="hidden fixed bottom-7 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full royal-card-bg border-2 border-gold-300 text-gold-200 shadow-2xl font-cinzel text-xs sm:text-sm tracking-[0.14em] uppercase whitespace-nowrap">
+    🎉 Date Unlocked! Friday, 5th Feb 2027 🎉
+  </div>
+
+  <!-- Background Audio -->
   <audio id="bgMusic" src="Leja.mp3" loop preload="auto"></audio>
 
-  <!-- Hidden Local File Pickers for Preview Convenience -->
-  <input type="file" id="audioFileInput" accept="audio/*" class="hidden" />
-  <input type="file" id="photoFileInput" accept="image/*" multiple class="hidden" />
+  <!-- Floating Music Control -->
+  <button id="musicToggle" type="button" aria-label="Toggle Background Music"
+    class="fixed top-4 right-4 z-40 w-11 h-11 rounded-full bg-ivory-50/95 text-crimson-900 border border-gold-400/70 shadow-lg flex items-center justify-center backdrop-blur-sm hover:scale-105 transition cursor-pointer">
+    <span id="musicIcon" class="text-lg">♪</span>
+  </button>
 
-  <!-- ================= 1. CURTAIN OPENING OVERLAY ================= -->
-  <div id="curtainOverlay" role="dialog" aria-label="Wedding Invitation Cover">
-    <div class="curtain-viewport">
-      <!-- Left & Right Royal Crimson Curtains -->
-      <div class="curtain-panel left">
-        <div class="absolute inset-4 border border-[#F6E27A]/30 border-r-0 rounded-l-2xl pointer-events-none"></div>
-      </div>
-      <div class="curtain-panel right">
-        <div class="absolute inset-4 border border-[#F6E27A]/30 border-l-0 rounded-r-2xl pointer-events-none"></div>
-      </div>
+  <!-- CURTAIN OPENING OVERLAY -->
+  <div id="curtainOverlay" class="fixed inset-0 z-50 flex items-center justify-center overflow-hidden">
+    <!-- Left Curtain -->
+    <div id="leftCurtain" class="absolute inset-y-0 left-0 w-1/2 royal-card-bg border-r border-gold-400/40 flex items-center justify-end pr-4">
+      <div class="w-full h-full opacity-20 bg-[repeating-linear-gradient(90deg,transparent,transparent_28px,rgba(212,175,55,0.22)_30px,transparent_32px)]"></div>
+    </div>
 
-      <!-- Center Seam Line & Seal -->
-      <div class="curtain-seam"></div>
+    <!-- Right Curtain -->
+    <div id="rightCurtain" class="absolute inset-y-0 right-0 w-1/2 royal-card-bg border-l border-gold-400/40 flex items-center justify-start pl-4">
+      <div class="w-full h-full opacity-20 bg-[repeating-linear-gradient(90deg,transparent,transparent_28px,rgba(212,175,55,0.22)_30px,transparent_32px)]"></div>
+    </div>
 
-      <div class="curtain-center-ui">
-        <!-- Top Header Emblem -->
-        <div class="mb-7 bg-[#2D040C]/92 border border-[#D4AF37]/65 px-5 py-2.5 rounded-full shadow-lg">
-          <p class="font-display-regal text-[10px] font-semibold uppercase tracking-[0.26em] text-[#F6E27A]">
-            Post-Wedding Reception
-          </p>
-          <p class="font-display-regal font-bold text-xs tracking-[0.2em] uppercase text-[#FFF8E7] mt-1">
-            AYUSHI &amp; MAYANK
-          </p>
+    <!-- Center Seal & Names -->
+    <div id="sealContainer" class="relative z-10 flex flex-col items-center text-center px-6">
+      <p class="font-cinzel text-[11px] tracking-[0.32em] uppercase text-gold-200/90 mb-3">
+        Post-Wedding Reception
+      </p>
+      <h2 class="font-cinzel text-2xl sm:text-3xl font-semibold tracking-[0.2em] gold-gradient-text mb-8">
+        AYUSHI &amp; MAYANK
+      </h2>
+
+      <!-- Wax Seal Button -->
+      <button id="openSealBtn" type="button"
+        class="wax-seal w-36 h-36 sm:w-40 sm:h-40 rounded-full border-2 border-gold-200/80 flex flex-col items-center justify-center p-3 text-crimson-950 cursor-pointer focus:outline-none">
+        <div class="w-full h-full rounded-full border border-crimson-950/35 flex flex-col items-center justify-center">
+          <span class="font-cinzel text-[11px] font-bold tracking-[0.22em] leading-tight">AYUSHI</span>
+          <span class="font-serif italic text-sm font-semibold my-0.5">&amp;</span>
+          <span class="font-cinzel text-[11px] font-bold tracking-[0.22em] leading-tight">MAYANK</span>
         </div>
+      </button>
 
-        <!-- Interactive Stamped Wax Seal -->
-        <button id="waxSealButton" type="button" class="wax-seal-btn" aria-label="Tap the Seal to Open Invitation">
-          <div class="wax-seal-ring">
-            <span class="font-display-regal font-semibold text-[10px] tracking-[0.18em] uppercase text-[#F6E27A] leading-snug">
-              AYUSHI
-            </span>
-            <span class="font-script text-xl text-white my-0.5 leading-none">&amp;</span>
-            <span class="font-display-regal font-semibold text-[10px] tracking-[0.18em] uppercase text-[#F6E27A] leading-snug">
-              MAYANK
-            </span>
-          </div>
-        </button>
+      <p class="font-cinzel text-[11px] tracking-[0.26em] uppercase text-gold-200 mt-7">
+        Tap the Seal to Open Invitation
+      </p>
 
-        <p class="mt-6 font-serif-royal italic text-[17px] text-[#FFF8E7] bg-[#2D040C]/88 px-5 py-1.5 rounded-full border border-[#D4AF37]/45 shadow">
-          Tap the Seal to Open Invitation
-        </p>
-
-        <!-- Subtle Skip Intro Link at Bottom -->
-        <button id="skipIntroBtn" type="button"
-          class="mt-10 font-display-regal text-[11px] font-medium uppercase tracking-[0.24em] text-[#F6E27A]/85 hover:text-white underline underline-offset-4 transition">
-          Skip Intro
-        </button>
-      </div>
+      <button id="skipIntroBtn" type="button"
+        class="mt-4 px-4 py-1.5 text-xs font-sans tracking-widest uppercase text-ivory-200/80 hover:text-gold-200 underline underline-offset-4 cursor-pointer">
+        Skip Intro
+      </button>
     </div>
   </div>
 
-  <!-- ================= MAIN INVITATION SHELL (IMMEDIATELY VISIBLE) ================= -->
-  <main class="invitation-shell paper-texture pb-12">
+  <!-- MAIN INVITATION CONTAINER -->
+  <main class="max-w-lg mx-auto bg-ivory-50 shadow-2xl overflow-hidden">
 
-    <!-- Top Floating Controls -->
-    <div class="fixed top-3 z-40 w-full max-w-[440px] px-4 flex justify-between items-center pointer-events-none">
-     
-      <!-- Music Play / Mute Toggle -->
-      <button id="musicToggleBtn" type="button" aria-label="Toggle Background Music"
-        class="pointer-events-auto w-9 h-9 rounded-full bg-[#FAF3E8]/95 backdrop-blur-md text-[#5C0A1A] border border-[#D4AF37]/60 shadow-md flex items-center justify-center hover:bg-white transition">
-        <svg id="iconMusicPlaying" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
-        </svg>
-        <svg id="iconMusicMuted" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
-        </svg>
-      </button>
-    </div>
+    <!-- 1. HERO SECTION -->
+    <section class="relative royal-card-bg text-ivory-50 px-5 pt-12 pb-10 rounded-b-[2.25rem] shadow-xl overflow-hidden">
+      <!-- Bokeh Container -->
+      <div id="bokehContainer" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
 
-    <!-- Attach Local Media Drawer -->
-    <div id="mediaDrawer" class="hidden fixed top-14 left-1/2 -translate-x-1/2 z-40 w-[90%] max-w-[390px] bg-[#FFFDF8] border border-[#D4AF37] rounded-2xl p-4 shadow-2xl">
-      <div class="flex justify-between items-center mb-2">
-        <h3 class="font-serif-royal font-bold text-base text-[#5C0A1A]">Attach Local Audio &amp; Photos</h3>
-        <button id="closeMediaDrawerBtn" type="button" class="text-xs font-ui text-[#7C5C59] px-2 py-1">✕</button>
-      </div>
-      <p class="font-ui text-[11px] text-[#7C5C59] mb-3 leading-relaxed">
-        Load your local <strong>Leja.mp3</strong> and sequential photos (<strong>1.jpg – 8.jpg</strong>) for live browser preview:
-      </p>
-      <div class="grid grid-cols-2 gap-2">
-        <button type="button" id="pickAudioBtn"
-          class="bg-[#FAF3E8] border border-[#D4AF37]/70 text-[#5C0A1A] rounded-xl py-2 px-3 text-xs font-ui font-medium hover:bg-[#F3E5D0] transition">
-          🎵 Load Leja.mp3
-        </button>
-        <button type="button" id="pickPhotosBtn"
-          class="bg-[#5C0A1A] text-[#FAF3E8] rounded-xl py-2 px-3 text-xs font-ui font-medium hover:bg-[#2D040C] transition">
-          🖼️ Load 1–8.jpg
-        </button>
-      </div>
-      <p id="mediaStatusMsg" class="font-ui text-[10px] text-[#8E1B26] mt-2 text-center"></p>
-    </div>
+      <!-- Inner Ornamental Frame -->
+      <div class="relative z-10 border border-gold-400/45 rounded-[1.75rem] px-5 py-10 text-center">
+        <!-- Corner Flourishes -->
+        <span class="absolute top-3 left-3 w-6 h-6 border-t-2 border-l-2 border-gold-400/70 rounded-tl-lg"></span>
+        <span class="absolute top-3 right-3 w-6 h-6 border-t-2 border-r-2 border-gold-400/70 rounded-tr-lg"></span>
+        <span class="absolute bottom-3 left-3 w-6 h-6 border-b-2 border-l-2 border-gold-400/70 rounded-bl-lg"></span>
+        <span class="absolute bottom-3 right-3 w-6 h-6 border-b-2 border-r-2 border-gold-400/70 rounded-br-lg"></span>
 
-    <!-- ================= 2. HERO ROYAL CRIMSON CARD ================= -->
-    <section class="hero-card min-h-[86vh] flex flex-col justify-between items-center text-center px-6 py-12 rounded-b-[36px] shadow-xl">
-      <!-- Animated Golden Bokeh Canvas -->
-      <canvas id="bokehCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
-
-      <!-- Double Gold Ornamental Inner Border -->
-      <div class="absolute inset-3.5 border border-[#F6E27A]/45 rounded-[28px] pointer-events-none"></div>
-      <div class="absolute inset-5 border border-[#D4AF37]/25 rounded-[24px] pointer-events-none"></div>
-
-      <!-- 4 Ornamental Corner Flourishes (Inline SVG) -->
-      <svg class="w-14 h-14 text-[#F6E27A]/80 absolute top-4 left-4 pointer-events-none" viewBox="0 0 64 64" fill="none">
-        <path d="M4 38C4 16 16 4 38 4M4 22C11 22 22 11 22 4M10 10L25 25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-        <circle cx="27" cy="27" r="2.2" fill="currentColor" />
-      </svg>
-      <svg class="w-14 h-14 text-[#F6E27A]/80 absolute top-4 right-4 rotate-90 pointer-events-none" viewBox="0 0 64 64" fill="none">
-        <path d="M4 38C4 16 16 4 38 4M4 22C11 22 22 11 22 4M10 10L25 25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-        <circle cx="27" cy="27" r="2.2" fill="currentColor" />
-      </svg>
-      <svg class="w-14 h-14 text-[#F6E27A]/80 absolute bottom-4 left-4 -rotate-90 pointer-events-none" viewBox="0 0 64 64" fill="none">
-        <path d="M4 38C4 16 16 4 38 4M4 22C11 22 22 11 22 4M10 10L25 25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-        <circle cx="27" cy="27" r="2.2" fill="currentColor" />
-      </svg>
-      <svg class="w-14 h-14 text-[#F6E27A]/80 absolute bottom-4 right-4 rotate-180 pointer-events-none" viewBox="0 0 64 64" fill="none">
-        <path d="M4 38C4 16 16 4 38 4M4 22C11 22 22 11 22 4M10 10L25 25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-        <circle cx="27" cy="27" r="2.2" fill="currentColor" />
-      </svg>
-
-      <!-- Top Heart Crest & Host Line -->
-      <div class="relative z-10 pt-3 flex flex-col items-center">
-        <div class="w-10 h-10 rounded-full bg-[#F6E27A]/15 border border-[#F6E27A]/45 flex items-center justify-center mb-3">
-          <svg class="w-5 h-5 text-[#F6E27A]" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-          </svg>
+        <!-- Top Emblem -->
+        <div class="w-11 h-11 mx-auto mb-5 rounded-full border border-gold-400/60 bg-crimson-950/60 flex items-center justify-center text-gold-300 text-base shadow-inner">
+          ♥
         </div>
-        <p class="font-serif-royal italic text-[17px] leading-relaxed text-[#FFF6E0]/95 max-w-[300px]">
+
+        <p class="font-serif italic text-lg sm:text-xl text-ivory-100/95 leading-relaxed max-w-xs mx-auto">
           Together with their families, request the pleasure of your gracious presence
         </p>
-      </div>
 
-      <!-- Couple Names & Occasion -->
-      <div class="relative z-10 my-auto py-6">
-        <span class="inline-block font-display-regal text-[10px] font-semibold uppercase tracking-[0.28em] text-[#F6E27A] border-y border-[#D4AF37]/45 py-1.5 px-4 mb-5">
-          Post-Wedding Reception
-        </span>
-
-        <h1 class="font-cinzel font-semibold tracking-[0.22em]">
-          AYUSHI
-        </h1>
-
-        <div class="my-2 flex items-center justify-center gap-3">
-          <span class="h-[1px] w-11 bg-gradient-to-r from-transparent to-[#F6E27A]/80"></span>
-          <span class="font-serif-royal italic text-xl text-[#F6E27A]">&amp;</span>
-          <span class="h-[1px] w-11 bg-gradient-to-l from-transparent to-[#F6E27A]/80"></span>
+        <!-- Divider + Occasion -->
+        <div class="my-7 flex items-center justify-center gap-3">
+          <span class="h-px w-10 bg-gradient-to-r from-transparent to-gold-400/80"></span>
+          <span class="font-cinzel text-[11px] sm:text-xs tracking-[0.28em] uppercase text-gold-200 font-medium">
+            Post-Wedding Reception
+          </span>
+          <span class="h-px w-10 bg-gradient-to-l from-transparent to-gold-400/80"></span>
         </div>
 
-        <h1 class="font-cinzel font-semibold tracking-[0.22em]">
-          MAYANK
-        </h1>
+        <!-- COUPLE NAMES (REGAL CINZEL SERIF) -->
+        <div class="my-4">
+          <h1 class="font-cinzel text-4xl sm:text-5xl font-semibold tracking-[0.22em] gold-gradient-text uppercase leading-tight">
+            AYUSHI
+          </h1>
+          <div class="my-2 flex items-center justify-center gap-3">
+            <span class="h-px w-8 bg-gold-400/50"></span>
+            <span class="font-serif italic text-2xl text-gold-300">&amp;</span>
+            <span class="h-px w-8 bg-gold-400/50"></span>
+          </div>
+          <h1 class="font-cinzel text-4xl sm:text-5xl font-semibold tracking-[0.22em] gold-gradient-text uppercase leading-tight">
+            MAYANK
+          </h1>
+        </div>
 
-        <p class="mt-6 font-display-regal text-xs font-medium uppercase tracking-[0.24em] text-[#FFF6E0]/95">
+        <!-- Date -->
+        <p class="mt-7 font-cinzel text-xs sm:text-sm tracking-[0.26em] uppercase text-gold-200 font-medium">
           Friday &bull; 5th February 2027
         </p>
-      </div>
-<div class="mt-4 pt-3 border-t border-gold-400/30 max-w-xs mx-auto">
-  <p class="font-cinzel text-[10px] tracking-[0.28em] uppercase text-gold-300/90 mb-1">Venue</p>
-  <p class="font-serif text-base sm:text-lg text-ivory-50 font-medium leading-snug">
-       JMD Lawn
-  </p>
-  <p class="font-sans text-[11px] text-gold-200/85 mt-0.5">
-   Vrindavan Colony, Baraulikhalilabad
-  </p>
-</div>
-      <!-- Scroll Down Cue -->
-      <a href="#date-reveal" class="relative z-10 flex flex-col items-center gap-1 text-[#F6E27A]/90 hover:text-white transition">
-        <span class="font-display-regal text-[10px] tracking-[0.28em] uppercase">Scroll Down</span>
-        <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-        </svg>
-      </a>
-    </section>
 
-    <!-- ================= 3. CELEBRATION MARQUEE RIBBON ================= -->
-    <section class="pt-7 pb-3">
-      <div class="marquee-ribbon py-2.5 mb-6">
-        <div class="marquee-track font-serif-royal italic text-[15px] text-[#5C0A1A]">
-          <span class="mx-4">✨ Join us as we celebrate the joyous union of Ayushi &amp; Mayank ✨</span>
-          <span class="mx-4">🌸 Post-Wedding Reception &bull; 5th February 2027 &bull; Lucknow 🌸</span>
-          <span class="mx-4">✨ Join us as we celebrate the joyous union of Ayushi &amp; Mayank ✨</span>
-          <span class="mx-4">🌸 Post-Wedding Reception &bull; 5th February 2027 &bull; Lucknow 🌸</span>
+        <!-- VENUE BLOCK DIRECTLY BENEATH DATE -->
+        <div class="mt-5 pt-4 pb-2.5 px-4 max-w-xs mx-auto rounded-xl border border-gold-400/35 bg-crimson-950/35">
+          <p class="font-cinzel text-[10px] tracking-[0.28em] uppercase text-gold-300/90 mb-1">
+            Venue
+          </p>
+          <p class="font-cinzel text-base sm:text-lg text-gold-200 font-semibold tracking-[0.14em] uppercase">
+            JMD Lawn
+          </p>
+          <p class="font-serif text-base text-ivory-50/95 leading-snug mt-0.5">
+            Vrindavan Colony, Baraulikhalilabad, Lucknow (226029)
+          </p>
         </div>
+
+        <!-- Scroll Down Prompt -->
+        <a href="#scratchSection" class="inline-flex flex-col items-center mt-6 text-gold-200/80 hover:text-gold-200 transition">
+          <span class="font-cinzel text-[10px] tracking-[0.3em] uppercase">Scroll Down</span>
+          <span class="mt-1 text-sm animate-bounce">⌄</span>
+        </a>
       </div>
     </section>
 
-    <!-- ================= 4. REALISTIC GOLD-FOIL SCRATCH CARD ================= -->
-    <section id="date-reveal" class="py-5 px-6 text-center">
-      <h2 class="font-script text-[42px] text-[#5C0A1A] leading-tight mb-0.5">Scratch to Reveal</h2>
-      <p class="font-display-regal text-[10px] font-semibold uppercase tracking-[0.22em] text-[#6C4E4B] mb-5">
+    <!-- RIBBON MARQUEE -->
+    <div class="bg-ivory-100 border-y border-gold-400/35 py-2.5 overflow-hidden">
+      <div class="marquee-track font-serif italic text-sm text-crimson-800">
+        <span class="mx-5">✨ Join us as we celebrate the joyous union of Ayushi &amp; Mayank ✨</span>
+        <span class="mx-5">🌸 Post-Wedding Reception &bull; 5th February 2027 &bull; Lucknow 🌸</span>
+        <span class="mx-5">✨ Join us as we celebrate the joyous union of Ayushi &amp; Mayank ✨</span>
+        <span class="mx-5">🌸 Post-Wedding Reception &bull; 5th February 2027 &bull; Lucknow 🌸</span>
+      </div>
+    </div>
+
+    <!-- 2. SCRATCH TO REVEAL DATE -->
+    <section id="scratchSection" class="px-6 py-12 text-center">
+      <h2 class="font-script text-4xl sm:text-5xl text-crimson-900">Scratch to Reveal</h2>
+      <p class="font-cinzel text-[11px] tracking-[0.22em] uppercase text-crimson-700/80 mt-1.5">
         Rub the gold foil to unveil our celebration date
       </p>
 
-      <div class="scratch-box" id="scratchBox">
-        <!-- Revealed Date Card Underneath -->
-        <div class="w-full h-full flex flex-col items-center justify-center px-4 bg-gradient-to-b from-[#FFFDF8] via-[#FCF4E6] to-[#F5E6CE] relative">
-          <div class="absolute inset-2 border border-[#D4AF37]/50 rounded-xl pointer-events-none"></div>
-          <div class="absolute inset-3 border border-dashed border-[#AA7C11]/35 rounded-lg pointer-events-none"></div>
+      <div id="scratchWrapper" class="mt-7 max-w-sm mx-auto h-48 rounded-2xl border-2 border-gold-400/70 bg-gradient-to-br from-ivory-50 via-ivory-100 to-ivory-200 shadow-lg flex flex-col items-center justify-center p-5">
+        <span class="font-cinzel text-[10px] tracking-[0.28em] uppercase text-gold-600 font-semibold">
+          Save the Date
+        </span>
+        <p class="font-cinzel text-sm tracking-[0.16em] uppercase text-crimson-800 mt-1">
+          Post-Wedding Reception
+        </p>
+        <p class="font-serif text-2xl sm:text-3xl font-semibold text-crimson-900 mt-2">
+          Friday, 5th February 2027
+        </p>
+        <p class="font-sans text-xs font-medium tracking-widest uppercase text-gold-600 mt-1.5">
+          8:00 PM Onwards
+        </p>
 
-          <span class="font-script text-[28px] text-[#8E1B26] leading-none">Save the Date</span>
-          <span class="font-display-regal text-[10px] font-semibold uppercase tracking-[0.22em] text-[#6C4E4B] mt-1">
-            Post-Wedding Reception
-          </span>
-          <div class="font-serif-royal font-bold text-[23px] text-[#2D040C] mt-1.5 leading-snug">
-            Friday, 5th February 2027
-          </div>
-          <div class="font-serif-royal italic font-semibold text-[17px] text-[#5C0A1A] mt-0.5">
-            8:00 PM Onwards
-          </div>
-        </div>
-
-        <!-- Brushed Gold Foil Canvas -->
         <canvas id="scratchCanvas"></canvas>
-
-        <!-- Falling Foil Shavings Particle Canvas -->
-        <canvas id="flakeCanvas"></canvas>
-
-        <!-- Floating Coin Indicator -->
         <div id="coinIndicator">₹</div>
       </div>
 
-      <!-- Fallback & Reset Controls -->
-      <div class="mt-3.5 flex items-center justify-center gap-4">
-        <button id="tapRevealDateBtn" type="button"
-          class="font-ui text-xs font-medium text-[#5C0A1A] underline underline-offset-4 hover:text-[#2D040C] transition">
+      <div class="mt-5 flex items-center justify-center gap-4">
+        <button id="revealBtn" type="button"
+          class="px-4 py-2 rounded-full bg-crimson-900 text-gold-200 font-cinzel text-[11px] tracking-[0.18em] uppercase shadow hover:bg-crimson-800 transition cursor-pointer">
           Tap to Reveal Date
         </button>
         <button id="resetScratchBtn" type="button"
-          class="hidden font-ui text-xs text-[#7C5C59] underline underline-offset-4 hover:text-[#5C0A1A] transition">
+          class="px-4 py-2 rounded-full border border-crimson-900/30 text-crimson-900 font-cinzel text-[11px] tracking-[0.18em] uppercase hover:bg-ivory-200/60 transition cursor-pointer">
           Reset Foil
         </button>
       </div>
     </section>
 
-    <!-- ================= 5. SEQUENTIAL PHOTO GALLERY (1.jpg to 8.jpg) ================= -->
-    <section class="py-7 px-6">
-      <div class="text-center mb-4">
-        <span class="font-display-regal text-[10px] font-semibold uppercase tracking-[0.26em] text-[#6C4E4B]">Cherished Memories</span>
-        <h2 class="font-script text-[42px] text-[#5C0A1A] leading-tight">Our Journey Together</h2>
-      </div>
+    <!-- 3. SEQUENTIAL PHOTO GALLERY (1.jpg - 8.jpg) -->
+    <section class="px-6 py-10 bg-ivory-100/75 border-y border-gold-400/25 text-center">
+      <p class="font-cinzel text-[11px] tracking-[0.28em] uppercase text-gold-600">
+        Cherished Memories
+      </p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-crimson-900 mt-1">
+        Our Journey Together
+      </h2>
 
-      <div class="relative w-full max-w-[326px] mx-auto aspect-[3/4] rounded-[24px] overflow-hidden shadow-xl border-4 border-white bg-[#2D040C]">
-        <img id="galleryPhoto" src="1.jpg" alt="Ayushi and Mayank Photo 1"
-          class="w-full h-full object-cover transition-all duration-500" />
+      <div class="mt-6 max-w-sm mx-auto relative rounded-2xl overflow-hidden border-2 border-gold-400/60 shadow-xl bg-crimson-950 aspect-[3/4]">
+        <img id="galleryImg" src="1.jpg" alt="Ayushi and Mayank Photo 1"
+          class="w-full h-full object-cover" />
 
-        <!-- Bottom Gradient & Frame Counter -->
-        <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/65 via-black/20 to-transparent pointer-events-none"></div>
-
-        <div class="absolute top-3 right-3 bg-black/50 backdrop-blur-md text-[#FFF8E7] font-ui text-[11px] px-2.5 py-1 rounded-full border border-[#D4AF37]/40">
-          <span id="photoCounterBadge">1 / 8</span>
+        <!-- Gradient Bottom Bar -->
+        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-4 flex items-center justify-between text-ivory-50">
+          <button id="prevPhotoBtn" type="button" aria-label="Previous Photo"
+            class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center hover:bg-white/35 transition cursor-pointer">
+            ‹
+          </button>
+          <span id="photoCounter" class="font-cinzel text-xs tracking-[0.25em]">1 / 8</span>
+          <button id="nextPhotoBtn" type="button" aria-label="Next Photo"
+            class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center hover:bg-white/35 transition cursor-pointer">
+            ›
+          </button>
         </div>
-
-        <!-- Prev / Next Buttons -->
-        <button id="prevPhotoBtn" type="button" aria-label="Previous Photo"
-          class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/85 text-[#5C0A1A] flex items-center justify-center shadow hover:bg-white transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-          </svg>
-        </button>
-
-        <button id="nextPhotoBtn" type="button" aria-label="Next Photo"
-          class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/85 text-[#5C0A1A] flex items-center justify-center shadow hover:bg-white transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
-
-        <!-- Sequential Dot Indicators -->
-        <div id="galleryDotsRow" class="absolute bottom-3 inset-x-0 flex justify-center gap-1.5 z-10"></div>
       </div>
+
+      <!-- Dots -->
+      <div id="photoDots" class="mt-4 flex items-center justify-center gap-2"></div>
     </section>
 
-    <!-- ================= 6. LIVE COUNTDOWN TIMER ================= -->
-    <section class="py-7 px-6 text-center">
-      <h2 class="font-script text-[42px] text-[#5C0A1A] leading-tight mb-1">Counting Down to Forever</h2>
-      <div class="flex items-center justify-center gap-2 text-[#D4AF37] mb-5">
-        <span class="h-[1px] w-10 bg-[#D4AF37]/60"></span>
-        <span class="text-xs">♥</span>
-        <span class="h-[1px] w-10 bg-[#D4AF37]/60"></span>
-      </div>
+    <!-- 4. LIVE COUNTDOWN -->
+    <section class="px-6 py-12 text-center royal-card-bg text-ivory-50">
+      <h2 class="font-serif text-3xl sm:text-4xl font-semibold gold-gradient-text">
+        Counting Down to Forever
+      </h2>
+      <div class="my-3 text-gold-300 text-sm">♥</div>
 
-      <div class="grid grid-cols-4 gap-2.5 max-w-[330px] mx-auto">
-        <div class="bg-white rounded-2xl py-3.5 px-2 shadow-sm border border-[#D4AF37]/40">
-          <div id="cdDays" class="font-serif-royal font-bold text-2xl text-[#2D040C]">00</div>
-          <div class="font-display-regal text-[9px] font-semibold uppercase tracking-[0.18em] text-[#6C4E4B] mt-1">Days</div>
+      <div class="mt-6 grid grid-cols-4 gap-2.5 max-w-sm mx-auto">
+        <div class="rounded-xl border border-gold-400/45 bg-crimson-950/60 py-3.5 px-2">
+          <span id="cdDays" class="block font-cinzel text-2xl sm:text-3xl font-semibold text-gold-200">00</span>
+          <span class="block font-sans text-[10px] tracking-[0.2em] uppercase text-ivory-200/80 mt-1">Days</span>
         </div>
-        <div class="bg-white rounded-2xl py-3.5 px-2 shadow-sm border border-[#D4AF37]/40">
-          <div id="cdHours" class="font-serif-royal font-bold text-2xl text-[#2D040C]">00</div>
-          <div class="font-display-regal text-[9px] font-semibold uppercase tracking-[0.18em] text-[#6C4E4B] mt-1">Hours</div>
+        <div class="rounded-xl border border-gold-400/45 bg-crimson-950/60 py-3.5 px-2">
+          <span id="cdHours" class="block font-cinzel text-2xl sm:text-3xl font-semibold text-gold-200">00</span>
+          <span class="block font-sans text-[10px] tracking-[0.2em] uppercase text-ivory-200/80 mt-1">Hours</span>
         </div>
-        <div class="bg-white rounded-2xl py-3.5 px-2 shadow-sm border border-[#D4AF37]/40">
-          <div id="cdMinutes" class="font-serif-royal font-bold text-2xl text-[#2D040C]">00</div>
-          <div class="font-display-regal text-[9px] font-semibold uppercase tracking-[0.18em] text-[#6C4E4B] mt-1">Minutes</div>
+        <div class="rounded-xl border border-gold-400/45 bg-crimson-950/60 py-3.5 px-2">
+          <span id="cdMins" class="block font-cinzel text-2xl sm:text-3xl font-semibold text-gold-200">00</span>
+          <span class="block font-sans text-[10px] tracking-[0.2em] uppercase text-ivory-200/80 mt-1">Minutes</span>
         </div>
-        <div class="bg-white rounded-2xl py-3.5 px-2 shadow-sm border border-[#D4AF37]/40">
-          <div id="cdSeconds" class="font-serif-royal font-bold text-2xl text-[#2D040C]">00</div>
-          <div class="font-display-regal text-[9px] font-semibold uppercase tracking-[0.18em] text-[#6C4E4B] mt-1">Seconds</div>
+        <div class="rounded-xl border border-gold-400/45 bg-crimson-950/60 py-3.5 px-2">
+          <span id="cdSecs" class="block font-cinzel text-2xl sm:text-3xl font-semibold text-gold-200">00</span>
+          <span class="block font-sans text-[10px] tracking-[0.2em] uppercase text-ivory-200/80 mt-1">Seconds</span>
         </div>
       </div>
     </section>
 
-    <!-- ================= 7. EVENING PROGRAM / TIMELINE ================= -->
-    <section class="py-7 px-7">
-      <div class="flex flex-col items-center text-center mb-6">
-        <div class="w-9 h-9 rounded-full bg-[#5C0A1A]/10 text-[#5C0A1A] flex items-center justify-center mb-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="10" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2" />
-          </svg>
-        </div>
-        <h2 class="font-script text-[42px] text-[#5C0A1A] leading-tight">Evening Program</h2>
-        <p class="font-display-regal text-[10px] font-semibold uppercase tracking-[0.22em] text-[#6C4E4B] mt-0.5">Friday, 5th February 2027</p>
-      </div>
+    <!-- 5. EVENING PROGRAM -->
+    <section class="px-6 py-12 text-center">
+      <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-crimson-900">
+        Evening Program
+      </h2>
+      <p class="font-cinzel text-xs tracking-[0.22em] uppercase text-gold-600 mt-1.5">
+        Friday, 5th February 2027
+      </p>
 
-      <div class="relative max-w-[310px] mx-auto pl-7 border-l-2 border-[#5C0A1A]/30">
-        <div class="relative">
-          <span class="absolute -left-[35px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#5C0A1A] ring-4 ring-[#FAF3E8]"></span>
-          <span class="font-display-regal text-xs font-bold text-[#8E1B26] tracking-[0.16em] uppercase">8:00 PM</span>
-          <h3 class="font-serif-royal font-bold text-[22px] text-[#2E1918] leading-snug mt-0.5">Post-Wedding Reception</h3>
-          <p class="font-ui text-[13px] leading-[1.65] text-[#6C4E4B] mt-1">Grand Reception &amp; Dinner Celebration with Family &amp; Friends</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 8. VENUE & INTERACTIVE MAP ================= -->
-    <section class="py-7 px-6 text-center">
-      <div class="flex flex-col items-center mb-4">
-        <div class="w-9 h-9 rounded-full bg-[#5C0A1A]/10 text-[#5C0A1A] flex items-center justify-center mb-2">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z" />
-          </svg>
-        </div>
-        <h2 class="font-script text-[42px] text-[#5C0A1A] leading-tight">Venue</h2>
-      </div>
-
-      <div class="max-w-[330px] mx-auto">
-        <h3 class="font-serif-royal font-bold text-[22px] text-[#2E1918] leading-snug">
-          Vrindavan Colony, Baraulikhalilabad
-        </h3>
-        <p class="font-ui text-[13px] leading-[1.65] text-[#6C4E4B] mt-1.5">
-          QX57+6FH, Vrindavan Colony, Baraulikhalilabad,<br />
-          Uttar Pradesh 226029, India
-        </p>
-
-        <!-- Embedded Google Maps Iframe -->
-        <div class="mt-4 rounded-2xl overflow-hidden shadow-md border border-[#D4AF37]/50 bg-white">
-          <iframe
-            title="Reception Venue Map"
-            src="https://maps.google.com/maps?q=QX57%2B6FH%2C%20Vrindavan%20Colony%2C%20Baraulikhalilabad%2C%20Uttar%20Pradesh%20226029%2C%20India&t=&z=15&ie=UTF8&iwloc=&output=embed"
-            class="w-full h-48 border-0"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade">
-          </iframe>
-        </div>
-
-        <!-- Open in Google Maps Button -->
-        <a href="https://www.google.com/maps/search/?api=1&query=QX57%2B6FH%2C+Vrindavan+Colony%2C+Baraulikhalilabad%2C+Uttar+Pradesh+226029%2C+India"
-           target="_blank" rel="noopener noreferrer"
-           class="mt-4 inline-flex items-center justify-center gap-2 w-full bg-[#5C0A1A] hover:bg-[#2D040C] text-[#FAF3E8] font-display-regal text-[11px] font-semibold tracking-[0.2em] uppercase py-3 px-5 rounded-xl shadow-md transition">
-          <span>Open in Google Maps</span>
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-          </svg>
-        </a>
-      </div>
-    </section>
-
-    <!-- ================= 9. GIFTS & BLESSINGS NOTE ================= -->
-    <section class="py-6 px-6 text-center">
-      <div class="max-w-[326px] mx-auto bg-white/95 rounded-2xl p-6 border border-[#D4AF37]/40 shadow-sm">
-        <div class="w-9 h-9 mx-auto rounded-full bg-[#5C0A1A]/10 text-[#5C0A1A] flex items-center justify-center mb-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
-          </svg>
-        </div>
-        <h2 class="font-script text-[42px] text-[#5C0A1A] leading-tight mb-2">Gifts &amp; Blessings</h2>
-        <p class="font-serif-royal italic text-[17px] leading-[1.65] text-[#3B2322]">
-          “Your presence and blessings are the most cherished gifts we could ask for.”
-        </p>
-      </div>
-    </section>
-
-    <!-- ================= 10. HOSTED BY / WITH WARM REGARDS ================= -->
-    <section class="py-5 px-6 text-center">
-      <div class="max-w-[326px] mx-auto bg-gradient-to-b from-[#FFFDF8] to-[#F7EAD8] rounded-2xl p-6 border border-[#D4AF37]/55 shadow-sm relative overflow-hidden">
-        <div class="absolute inset-2 border border-[#D4AF37]/25 rounded-xl pointer-events-none"></div>
-
-        <span class="font-display-regal text-[10px] font-semibold uppercase tracking-[0.24em] text-[#6C4E4B] block">
-          With Warm Regards
+      <div class="mt-7 max-w-sm mx-auto rounded-2xl border border-gold-400/50 bg-ivory-100/80 p-6 shadow-md">
+        <span class="inline-block px-4 py-1 rounded-full bg-crimson-900 text-gold-200 font-cinzel text-xs tracking-[0.2em] font-semibold">
+          8:00 PM
         </span>
-        <h2 class="font-script text-[42px] text-[#5C0A1A] leading-tight mt-0.5 mb-2">Hosted By</h2>
+        <h3 class="font-cinzel text-lg sm:text-xl font-semibold text-crimson-900 mt-4 tracking-wide">
+          Post-Wedding Reception
+        </h3>
+        <p class="font-sans text-sm text-crimson-800/85 mt-2 leading-relaxed">
+          Grand Reception &amp; Dinner Celebration with Family &amp; Friends
+        </p>
+      </div>
+    </section>
 
-        <div class="flex items-center justify-center gap-2 text-[#D4AF37] mb-3">
-          <span class="h-[1px] w-10 bg-[#D4AF37]/60"></span>
-          <span class="text-[10px]">❖</span>
-          <span class="h-[1px] w-10 bg-[#D4AF37]/60"></span>
-        </div>
+    <!-- 6. VENUE & GOOGLE MAP -->
+    <section class="px-6 py-10 bg-ivory-100/75 border-y border-gold-400/25 text-center">
+      <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-crimson-900">
+        Venue
+      </h2>
+      <h3 class="font-cinzel text-base sm:text-lg font-bold tracking-[0.16em] uppercase text-crimson-900 mt-2">
+        JMD Lawn
+      </h3>
+      <p class="font-cinzel text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase text-gold-600 mt-1">
+        Vrindavan Colony, Baraulikhalilabad
+      </p>
+      <p class="font-sans text-sm text-crimson-800/90 max-w-xs mx-auto mt-2 leading-relaxed">
+        QX57+6FH, Vrindavan Colony, Baraulikhalilabad,<br />
+        Lucknow, Uttar Pradesh 226029, India
+      </p>
 
-        <p class="font-display-regal font-bold text-lg tracking-[0.12em] text-[#2D040C] uppercase">
+      <div class="mt-6 max-w-sm mx-auto rounded-2xl overflow-hidden border border-gold-400/60 shadow-md">
+        <iframe
+          title="Reception Venue Map"
+          src="https://maps.google.com/maps?q=QX57%2B6FH%2C%20Vrindavan%20Colony%2C%20Baraulikhalilabad%2C%20Uttar%20Pradesh%20226029%2C%20India&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          width="100%" height="220" style="border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
+      <a href="https://maps.google.com/?q=QX57+6FH,+Vrindavan+Colony,+Baraulikhalilabad,+Uttar+Pradesh+226029,+India"
+        target="_blank" rel="noopener noreferrer"
+        class="inline-block mt-5 px-6 py-2.5 rounded-full bg-crimson-900 text-gold-200 font-cinzel text-xs tracking-[0.2em] uppercase shadow hover:bg-crimson-800 transition">
+        Open in Google Maps
+      </a>
+    </section>
+
+    <!-- 7. GIFTS & BLESSINGS -->
+    <section class="px-6 py-10 text-center">
+      <h2 class="font-serif text-3xl font-semibold text-crimson-900">Gifts &amp; Blessings</h2>
+      <p class="font-serif italic text-lg sm:text-xl text-crimson-800/90 max-w-xs mx-auto mt-3 leading-relaxed">
+        “Your presence and blessings are the most cherished gifts we could ask for.”
+      </p>
+    </section>
+
+    <!-- 8. HOSTED BY (SHARWAN KUMAR SHARMA) -->
+    <section class="px-6 pb-12 text-center">
+      <div class="max-w-sm mx-auto rounded-2xl border border-gold-400/60 bg-gradient-to-b from-ivory-100 to-ivory-200/70 p-6 shadow-md">
+        <p class="font-cinzel text-[10px] tracking-[0.3em] uppercase text-gold-600">
+          With Warm Regards
+        </p>
+        <h2 class="font-serif text-2xl font-semibold text-crimson-900 mt-1">
+          Hosted By
+        </h2>
+        <div class="my-2.5 text-gold-500 text-sm">❖</div>
+        <p class="font-cinzel text-base sm:text-lg font-bold tracking-[0.16em] text-crimson-900">
           SHARWAN KUMAR SHARMA
         </p>
 
-        <div class="mt-4 flex flex-col gap-2.5">
-          <a href="tel:+918081536519"
-             class="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#5C0A1A] text-[#5C0A1A] hover:text-[#FAF3E8] border border-[#D4AF37]/60 rounded-xl py-2.5 px-4 font-ui text-[13px] font-semibold tracking-[0.08em] shadow-xs transition">
-            <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z" />
-            </svg>
-            <span>8081536519</span>
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
+          <a href="tel:8081536519"
+            class="px-4 py-2 rounded-full bg-crimson-900 text-gold-200 font-sans text-xs font-medium tracking-wider shadow hover:bg-crimson-800 transition">
+            📞 8081536519
           </a>
-
-          <a href="tel:+919838867309"
-             class="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#5C0A1A] text-[#5C0A1A] hover:text-[#FAF3E8] border border-[#D4AF37]/60 rounded-xl py-2.5 px-4 font-ui text-[13px] font-semibold tracking-[0.08em] shadow-xs transition">
-            <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z" />
-            </svg>
-            <span>9838867309</span>
+          <a href="tel:9838867309"
+            class="px-4 py-2 rounded-full bg-crimson-900 text-gold-200 font-sans text-xs font-medium tracking-wider shadow hover:bg-crimson-800 transition">
+            📞 9838867309
           </a>
         </div>
       </div>
     </section>
 
-    <!-- ================= 11. FOOTER ================= -->
-    <footer class="pt-6 pb-8 px-6 text-center">
-      <div class="flex items-center justify-center gap-2 text-[#D4AF37] mb-3">
-        <span class="h-[1px] w-16 bg-[#D4AF37]/50"></span>
-        <span class="text-xs">❦</span>
-        <span class="h-[1px] w-16 bg-[#D4AF37]/50"></span>
-      </div>
-      <p class="font-script text-[38px] text-[#5C0A1A] leading-tight">
-        With Love &amp; Gratitude
-      </p>
-      <p class="font-display-regal text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6C4E4B] mt-2">
+    <!-- FOOTER -->
+    <footer class="royal-card-bg text-ivory-100 py-8 px-6 text-center">
+      <div class="text-gold-300 text-lg mb-2">❦</div>
+      <p class="font-serif italic text-lg text-gold-200">With Love &amp; Gratitude</p>
+      <p class="font-cinzel text-xs tracking-[0.26em] uppercase text-ivory-200/80 mt-2">
         Ayushi &amp; Mayank &bull; 05.02.2027
       </p>
     </footer>
+
   </main>
 
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      /* =====================================================================
-         1. CURTAIN OPENING & BACKGROUND MUSIC (Leja.mp3)
-         ===================================================================== */
-      try {
-        const curtainOverlay = document.getElementById('curtainOverlay');
-        const waxSealButton = document.getElementById('waxSealButton');
-        const skipIntroBtn = document.getElementById('skipIntroBtn');
-        const bgMusic = document.getElementById('bgMusic');
-        const musicToggleBtn = document.getElementById('musicToggleBtn');
-        const iconMusicPlaying = document.getElementById('iconMusicPlaying');
-        const iconMusicMuted = document.getElementById('iconMusicMuted');
+    // =========================================================================
+    // 1. CURTAIN OPENING, AUDIO CONTROLS & CANVAS INITIALIZATION
+    // =========================================================================
+    const curtainOverlay = document.getElementById('curtainOverlay');
+    const openSealBtn = document.getElementById('openSealBtn');
+    const skipIntroBtn = document.getElementById('skipIntroBtn');
+    const bgMusic = document.getElementById('bgMusic');
+    const musicToggle = document.getElementById('musicToggle');
+    const musicIcon = document.getElementById('musicIcon');
 
-        function setMusicUI(isPlaying) {
-          if (!iconMusicPlaying || !iconMusicMuted) return;
-          if (isPlaying) {
-            iconMusicPlaying.classList.remove('hidden');
-            iconMusicMuted.classList.add('hidden');
+    function openInvitation(playAudio = true) {
+      if (curtainOverlay) {
+        curtainOverlay.classList.add('opened');
+      }
+      // Ensure scratch canvas & confetti canvas dimensions are fresh right when curtain opens
+      resizeConfettiCanvas();
+      if (!isRevealed) {
+        initScratchFoil();
+      }
+      if (playAudio && bgMusic) {
+        try {
+          const playPromise = bgMusic.play();
+          if (playPromise !== undefined) {
+            playPromise.then(() => {
+              if (musicIcon) musicIcon.textContent = '🔊';
+            }).catch(() => {
+              if (musicIcon) musicIcon.textContent = '🔇';
+            });
+          }
+        } catch (err) {
+          if (musicIcon) musicIcon.textContent = '🔇';
+        }
+      }
+    }
+
+    if (openSealBtn) openSealBtn.addEventListener('click', () => openInvitation(true));
+    if (skipIntroBtn) skipIntroBtn.addEventListener('click', () => openInvitation(true));
+
+    if (musicToggle) {
+      musicToggle.addEventListener('click', () => {
+        if (!bgMusic) return;
+        try {
+          if (bgMusic.paused) {
+            bgMusic.play().then(() => {
+              musicIcon.textContent = '🔊';
+            }).catch(() => {
+              musicIcon.textContent = '🔇';
+            });
           } else {
-            iconMusicPlaying.classList.add('hidden');
-            iconMusicMuted.classList.remove('hidden');
+            bgMusic.pause();
+            musicIcon.textContent = '🔇';
           }
+        } catch (err) {
+          musicIcon.textContent = '🔇';
         }
+      });
+    }
 
-        function startBackgroundMusic() {
-          if (!bgMusic) return;
-          bgMusic.volume = 0.85;
-          const p = bgMusic.play();
-          if (p && typeof p.then === 'function') {
-            p.then(() => setMusicUI(true)).catch(() => setMusicUI(false));
-          }
-        }
-
-        function openCurtains() {
-          if (curtainOverlay && !curtainOverlay.classList.contains('opened')) {
-            curtainOverlay.classList.add('opened');
-            startBackgroundMusic();
-          }
-        }
-
-        if (waxSealButton) {
-          waxSealButton.addEventListener('click', (e) => {
-            e.stopPropagation();
-            openCurtains();
-          });
-        }
-
-        if (skipIntroBtn) {
-          skipIntroBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            openCurtains();
-          });
-        }
-
-        if (musicToggleBtn && bgMusic) {
-          musicToggleBtn.addEventListener('click', () => {
-            if (bgMusic.paused) {
-              startBackgroundMusic();
-            } else {
-              bgMusic.pause();
-              setMusicUI(false);
-            }
-          });
-        }
-
-        // Attach Media Drawer Handlers
-        const attachMediaBtn = document.getElementById('attachMediaBtn');
-        const mediaDrawer = document.getElementById('mediaDrawer');
-        const closeMediaDrawerBtn = document.getElementById('closeMediaDrawerBtn');
-        const pickAudioBtn = document.getElementById('pickAudioBtn');
-        const pickPhotosBtn = document.getElementById('pickPhotosBtn');
-        const audioFileInput = document.getElementById('audioFileInput');
-        const photoFileInput = document.getElementById('photoFileInput');
-        const mediaStatusMsg = document.getElementById('mediaStatusMsg');
-
-        if (attachMediaBtn && mediaDrawer) {
-          attachMediaBtn.addEventListener('click', () => mediaDrawer.classList.toggle('hidden'));
-        }
-        if (closeMediaDrawerBtn && mediaDrawer) {
-          closeMediaDrawerBtn.addEventListener('click', () => mediaDrawer.classList.add('hidden'));
-        }
-        if (pickAudioBtn && audioFileInput) {
-          pickAudioBtn.addEventListener('click', () => audioFileInput.click());
-        }
-        if (pickPhotosBtn && photoFileInput) {
-          pickPhotosBtn.addEventListener('click', () => photoFileInput.click());
-        }
-        if (audioFileInput && bgMusic) {
-          audioFileInput.addEventListener('change', (e) => {
-            const file = e.target.files && e.target.files[0];
-            if (file) {
-              bgMusic.src = URL.createObjectURL(file);
-              startBackgroundMusic();
-              if (mediaStatusMsg) mediaStatusMsg.textContent = `Loaded audio: ${file.name}`;
-            }
-          });
-        }
-      } catch (err) {
-        console.warn('Curtain/Audio setup notice:', err);
+    // =========================================================================
+    // 2. FLOATING GOLD BOKEH SPARKLES
+    // =========================================================================
+    const bokehContainer = document.getElementById('bokehContainer');
+    if (bokehContainer) {
+      for (let i = 0; i < 18; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'bokeh-dot';
+        const size = Math.random() * 14 + 6;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.bottom = `${Math.random() * 40 - 10}%`;
+        dot.style.animationDuration = `${Math.random() * 5 + 5}s`;
+        dot.style.animationDelay = `${Math.random() * 4}s`;
+        bokehContainer.appendChild(dot);
       }
+    }
 
-      /* =====================================================================
-         2. ANIMATED HERO GOLDEN BOKEH PARTICLES CANVAS
-         ===================================================================== */
-      try {
-        const bokehCanvas = document.getElementById('bokehCanvas');
-        if (bokehCanvas) {
-          const bCtx = bokehCanvas.getContext('2d');
-          let particles = [];
+    // =========================================================================
+    // 3. BUILT-IN FULL-SCREEN HTML5 CANVAS CONFETTI ENGINE (150+ PARTICLES)
+    // =========================================================================
+    const confettiCanvas = document.getElementById('confettiOverlay');
+    const confettiCtx = confettiCanvas ? confettiCanvas.getContext('2d') : null;
+    let confettiParticles = [];
+    let confettiAnimId = null;
 
-          function resizeBokeh() {
-            const rect = bokehCanvas.parentElement.getBoundingClientRect();
-            bokehCanvas.width = rect.width || 400;
-            bokehCanvas.height = rect.height || 640;
-          }
-          resizeBokeh();
-          window.addEventListener('resize', resizeBokeh);
-
-          for (let i = 0; i < 28; i++) {
-            particles.push({
-              x: Math.random() * bokehCanvas.width,
-              y: Math.random() * bokehCanvas.height,
-              r: Math.random() * 5 + 1.8,
-              vy: -(Math.random() * 0.45 + 0.15),
-              vx: (Math.random() - 0.5) * 0.25,
-              alpha: Math.random() * 0.55 + 0.15
-            });
-          }
-
-          function drawBokeh() {
-            bCtx.clearRect(0, 0, bokehCanvas.width, bokehCanvas.height);
-            particles.forEach((p) => {
-              p.x += p.vx;
-              p.y += p.vy;
-              if (p.y < -10) {
-                p.y = bokehCanvas.height + 10;
-                p.x = Math.random() * bokehCanvas.width;
-              }
-              const grad = bCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.2);
-              grad.addColorStop(0, `rgba(246, 226, 122, ${p.alpha})`);
-              grad.addColorStop(1, 'rgba(212, 175, 55, 0)');
-              bCtx.fillStyle = grad;
-              bCtx.beginPath();
-              bCtx.arc(p.x, p.y, p.r * 2.2, 0, Math.PI * 2);
-              bCtx.fill();
-            });
-            requestAnimationFrame(drawBokeh);
-          }
-          drawBokeh();
-        }
-      } catch (err) {
-        console.warn('Bokeh canvas notice:', err);
+    function resizeConfettiCanvas() {
+      if (!confettiCanvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      confettiCanvas.width = window.innerWidth * dpr;
+      confettiCanvas.height = window.innerHeight * dpr;
+      if (confettiCtx) {
+        confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
+    }
+    window.addEventListener('resize', resizeConfettiCanvas);
+    resizeConfettiCanvas();
 
-      /* =====================================================================
-         3. REALISTIC BRUSHED GOLD-FOIL SCRATCH CARD
-         ===================================================================== */
-      try {
-        const scratchBox = document.getElementById('scratchBox');
-        const scratchCanvas = document.getElementById('scratchCanvas');
-        const flakeCanvas = document.getElementById('flakeCanvas');
-        const coinIndicator = document.getElementById('coinIndicator');
-        const tapRevealDateBtn = document.getElementById('tapRevealDateBtn');
-        const resetScratchBtn = document.getElementById('resetScratchBtn');
+    function spawnConfettiBurst(originXRatio, originYRatio, count, spreadRad, baseAngleRad, speedRange) {
+      const palette = ['#D4AF37', '#F8E6A8', '#7D1D2D', '#FFFDF7', '#B59024', '#FCE7A6'];
+      const ox = window.innerWidth * originXRatio;
+      const oy = window.innerHeight * originYRatio;
 
-        if (scratchBox && scratchCanvas && flakeCanvas) {
-          const sCtx = scratchCanvas.getContext('2d', { willReadFrequently: true });
-          const fCtx = flakeCanvas.getContext('2d');
-          let isScratching = false;
-          let isRevealed = false;
-          let lastPt = null;
-          let strokeCount = 0;
-          let flakes = [];
-          let flakeLoopActive = false;
-
-          function paintMetallicGoldFoil() {
-            const rect = scratchBox.getBoundingClientRect();
-            const w = Math.max(260, Math.round(rect.width) || 326);
-            const h = Math.max(150, Math.round(rect.height) || 184);
-
-            scratchCanvas.width = w;
-            scratchCanvas.height = h;
-            flakeCanvas.width = w;
-            flakeCanvas.height = h;
-            fCtx.clearRect(0, 0, w, h);
-
-            isRevealed = false;
-            strokeCount = 0;
-            lastPt = null;
-            flakes = [];
-            scratchCanvas.classList.remove('revealed');
-            if (tapRevealDateBtn) tapRevealDateBtn.classList.remove('hidden');
-            if (resetScratchBtn) resetScratchBtn.classList.add('hidden');
-
-            sCtx.globalCompositeOperation = 'source-over';
-
-            // 1. Multi-stop Brushed Gold Foil Base
-            const goldGrad = sCtx.createLinearGradient(0, 0, w, h);
-            goldGrad.addColorStop(0.0, '#AA7C11');
-            goldGrad.addColorStop(0.25, '#F6E27A');
-            goldGrad.addColorStop(0.5, '#D4AF37');
-            goldGrad.addColorStop(0.75, '#F6E27A');
-            goldGrad.addColorStop(1.0, '#AA7C11');
-            sCtx.fillStyle = goldGrad;
-            sCtx.fillRect(0, 0, w, h);
-
-            // 2. Diagonal Brushed Metal Lines
-            for (let i = 0; i < 380; i++) {
-              const x = Math.random() * w;
-              const y = Math.random() * h;
-              const len = Math.random() * 36 + 10;
-              sCtx.strokeStyle = i % 2 === 0
-                ? 'rgba(255, 252, 230, 0.25)'
-                : 'rgba(92, 60, 10, 0.14)';
-              sCtx.lineWidth = 0.8;
-              sCtx.beginPath();
-              sCtx.moveTo(x, y);
-              sCtx.lineTo(x + len, y - len * 0.3);
-              sCtx.stroke();
-            }
-
-            // 3. Embossed Double Border
-            sCtx.strokeStyle = 'rgba(255, 248, 220, 0.75)';
-            sCtx.lineWidth = 2;
-            sCtx.strokeRect(9, 9, w - 18, h - 18);
-
-            sCtx.strokeStyle = 'rgba(92, 60, 10, 0.45)';
-            sCtx.lineWidth = 1.2;
-            sCtx.setLineDash([5, 4]);
-            sCtx.strokeRect(15, 15, w - 30, h - 30);
-            sCtx.setLineDash([]);
-
-            // 4. Pressed Metallic Text "SCRATCH TO REVEAL"
-            sCtx.textAlign = 'center';
-            sCtx.textBaseline = 'middle';
-
-            sCtx.font = '600 12px Georgia, serif';
-            sCtx.fillStyle = 'rgba(255, 250, 225, 0.75)';
-            sCtx.fillText('❖  AYUSHI & MAYANK  ❖', w / 2, h / 2 - 25);
-            sCtx.fillStyle = '#5C3B08';
-            sCtx.fillText('❖  AYUSHI & MAYANK  ❖', w / 2, h / 2 - 26);
-
-            sCtx.font = '700 15px sans-serif';
-            sCtx.fillStyle = 'rgba(255, 252, 232, 0.85)';
-            sCtx.fillText('SCRATCH TO REVEAL', w / 2, h / 2 + 2);
-            sCtx.fillStyle = '#4E3106';
-            sCtx.fillText('SCRATCH TO REVEAL', w / 2, h / 2);
-
-            sCtx.font = 'italic 13px Georgia, serif';
-            sCtx.fillStyle = '#5C3B08';
-            sCtx.fillText('Rub with your finger or coin', w / 2, h / 2 + 25);
-          }
-
-          function spawnGoldShavings(x, y, dx, dy) {
-            const colors = ['#F6E27A', '#D4AF37', '#AA7C11', '#FFF6CC'];
-            for (let i = 0; i < 4; i++) {
-              flakes.push({
-                x: x + (Math.random() - 0.5) * 16,
-                y: y + (Math.random() - 0.5) * 16,
-                vx: (Math.random() - 0.5) * 2.5 + dx * 0.08,
-                vy: -Math.random() * 1.6 - 0.3,
-                size: Math.random() * 3.5 + 1.8,
-                rot: Math.random() * Math.PI * 2,
-                vRot: (Math.random() - 0.5) * 0.25,
-                color: colors[Math.floor(Math.random() * colors.length)],
-                alpha: 1
-              });
-            }
-            if (!flakeLoopActive) {
-              flakeLoopActive = true;
-              renderFlakes();
-            }
-          }
-
-          function renderFlakes() {
-            fCtx.clearRect(0, 0, flakeCanvas.width, flakeCanvas.height);
-            for (let i = flakes.length - 1; i >= 0; i--) {
-              const fl = flakes[i];
-              fl.vy += 0.14;
-              fl.x += fl.vx;
-              fl.y += fl.vy;
-              fl.rot += fl.vRot;
-              fl.alpha -= 0.018;
-
-              if (fl.alpha <= 0 || fl.y > flakeCanvas.height + 10) {
-                flakes.splice(i, 1);
-                continue;
-              }
-              fCtx.save();
-              fCtx.translate(fl.x, fl.y);
-              fCtx.rotate(fl.rot);
-              fCtx.globalAlpha = Math.max(0, fl.alpha);
-              fCtx.fillStyle = fl.color;
-              fCtx.fillRect(-fl.size / 2, -fl.size / 3, fl.size, fl.size * 0.65);
-              fCtx.restore();
-            }
-            if (flakes.length > 0) {
-              requestAnimationFrame(renderFlakes);
-            } else {
-              flakeLoopActive = false;
-            }
-          }
-
-          function launchGoldConfetti() {
-            const burstCanvas = document.createElement('canvas');
-            burstCanvas.style.position = 'fixed';
-            burstCanvas.style.inset = '0';
-            burstCanvas.style.width = '100%';
-            burstCanvas.style.height = '100%';
-            burstCanvas.style.pointerEvents = 'none';
-            burstCanvas.style.zIndex = '60';
-            burstCanvas.width = window.innerWidth;
-            burstCanvas.height = window.innerHeight;
-            document.body.appendChild(burstCanvas);
-
-            const cCtx = burstCanvas.getContext('2d');
-            const palette = ['#F6E27A', '#D4AF37', '#AA7C11', '#5C0A1A', '#FFF5CC'];
-            const bits = Array.from({ length: 70 }, () => ({
-              x: burstCanvas.width / 2 + (Math.random() - 0.5) * 140,
-              y: burstCanvas.height * 0.52,
-              vx: (Math.random() - 0.5) * 11,
-              vy: -Math.random() * 10 - 3,
-              w: Math.random() * 8 + 4,
-              h: Math.random() * 5 + 3,
-              rot: Math.random() * Math.PI * 2,
-              vRot: (Math.random() - 0.5) * 0.25,
-              color: palette[Math.floor(Math.random() * palette.length)],
-              alpha: 1
-            }));
-
-            function stepConfetti() {
-              cCtx.clearRect(0, 0, burstCanvas.width, burstCanvas.height);
-              let alive = false;
-              bits.forEach((b) => {
-                b.vy += 0.28;
-                b.x += b.vx;
-                b.y += b.vy;
-                b.rot += b.vRot;
-                b.alpha -= 0.012;
-                if (b.alpha > 0 && b.y < burstCanvas.height + 20) {
-                  alive = true;
-                  cCtx.save();
-                  cCtx.translate(b.x, b.y);
-                  cCtx.rotate(b.rot);
-                  cCtx.globalAlpha = Math.max(0, b.alpha);
-                  cCtx.fillStyle = b.color;
-                  cCtx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
-                  cCtx.restore();
-                }
-              });
-              if (alive) {
-                requestAnimationFrame(stepConfetti);
-              } else {
-                burstCanvas.remove();
-              }
-            }
-            stepConfetti();
-          }
-
-          function revealDateCard() {
-            if (isRevealed) return;
-            isRevealed = true;
-            scratchCanvas.classList.add('revealed');
-            if (coinIndicator) coinIndicator.classList.remove('visible', 'pressing');
-            if (tapRevealDateBtn) tapRevealDateBtn.classList.add('hidden');
-            if (resetScratchBtn) resetScratchBtn.classList.remove('hidden');
-            launchGoldConfetti();
-          }
-
-          function checkScratchedPercentage() {
-            if (isRevealed) return;
-            try {
-              const pixels = sCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
-              let cleared = 0;
-              const total = pixels.length / 4;
-              for (let i = 3; i < pixels.length; i += 16) {
-                if (pixels[i] < 128) cleared++;
-              }
-              if ((cleared * 4) / total >= 0.45) {
-                revealDateCard();
-              }
-            } catch (_) {
-              if (strokeCount > 36) revealDateCard();
-            }
-          }
-
-          function eraseFoilAt(x, y) {
-            // Curled gold foil edge highlight
-            sCtx.save();
-            sCtx.globalCompositeOperation = 'source-atop';
-            const edgeGrad = sCtx.createRadialGradient(x, y, 13, x, y, 22);
-            edgeGrad.addColorStop(0, 'rgba(255, 250, 225, 0.5)');
-            edgeGrad.addColorStop(0.6, 'rgba(92, 60, 10, 0.3)');
-            edgeGrad.addColorStop(1, 'rgba(255, 250, 225, 0)');
-            sCtx.fillStyle = edgeGrad;
-            sCtx.beginPath();
-            sCtx.arc(x, y, 22, 0, Math.PI * 2);
-            sCtx.fill();
-            sCtx.restore();
-
-            // Multi-point organic bristle cutout
-            sCtx.save();
-            sCtx.globalCompositeOperation = 'destination-out';
-            sCtx.fillStyle = '#000';
-            sCtx.beginPath();
-            const points = 8;
-            for (let i = 0; i <= points; i++) {
-              const angle = (i / points) * Math.PI * 2;
-              const r = 17 + (Math.random() - 0.5) * 4;
-              const px = x + Math.cos(angle) * r;
-              const py = y + Math.sin(angle) * r;
-              if (i === 0) sCtx.moveTo(px, py);
-              else sCtx.lineTo(px, py);
-            }
-            sCtx.closePath();
-            sCtx.fill();
-            sCtx.restore();
-          }
-
-          function getCoords(e) {
-            const rect = scratchCanvas.getBoundingClientRect();
-            const clientX = (e.touches && e.touches[0]) ? e.touches[0].clientX : e.clientX;
-            const clientY = (e.touches && e.touches[0]) ? e.touches[0].clientY : e.clientY;
-            const relX = clientX - rect.left;
-            const relY = clientY - rect.top;
-            return {
-              relX,
-              relY,
-              x: relX * (scratchCanvas.width / Math.max(1, rect.width)),
-              y: relY * (scratchCanvas.height / Math.max(1, rect.height))
-            };
-          }
-
-          function scratchLine(p1, p2) {
-            const dx = p2.x - p1.x;
-            const dy = p2.y - p1.y;
-            const dist = Math.hypot(dx, dy);
-            const steps = Math.max(1, Math.ceil(dist / 4));
-            for (let i = 0; i <= steps; i++) {
-              const t = i / steps;
-              eraseFoilAt(p1.x + dx * t, p1.y + dy * t);
-            }
-            strokeCount++;
-            if (dist > 1) spawnGoldShavings(p2.x, p2.y, dx, dy);
-            if (strokeCount % 8 === 0) checkScratchedPercentage();
-          }
-
-          function onStart(e) {
-            if (isRevealed) return;
-            if (e.cancelable) e.preventDefault();
-            isScratching = true;
-            const pt = getCoords(e);
-            lastPt = pt;
-            if (coinIndicator) {
-              coinIndicator.style.left = `${pt.relX}px`;
-              coinIndicator.style.top = `${pt.relY}px`;
-              coinIndicator.classList.add('visible', 'pressing');
-            }
-            scratchLine(pt, pt);
-          }
-
-          function onMove(e) {
-            if (isRevealed) return;
-            const rect = scratchCanvas.getBoundingClientRect();
-            const clientX = (e.touches && e.touches[0]) ? e.touches[0].clientX : e.clientX;
-            const clientY = (e.touches && e.touches[0]) ? e.touches[0].clientY : e.clientY;
-            const inside = clientX >= rect.left && clientX <= rect.right && clientY >= rect.top && clientY <= rect.bottom;
-
-            if (inside || isScratching) {
-              if (isScratching && e.cancelable) e.preventDefault();
-              const pt = getCoords(e);
-              if (coinIndicator) {
-                coinIndicator.style.left = `${pt.relX}px`;
-                coinIndicator.style.top = `${pt.relY}px`;
-                coinIndicator.classList.add('visible');
-              }
-              if (isScratching && lastPt) {
-                scratchLine(lastPt, pt);
-                lastPt = pt;
-              }
-            }
-          }
-
-          function onEnd() {
-            if (isScratching) {
-              isScratching = false;
-              lastPt = null;
-              if (coinIndicator) coinIndicator.classList.remove('pressing');
-              checkScratchedPercentage();
-            }
-          }
-
-          scratchCanvas.addEventListener('mouseleave', () => {
-            if (!isScratching && coinIndicator) coinIndicator.classList.remove('visible');
-          });
-          scratchCanvas.addEventListener('mousedown', onStart);
-          window.addEventListener('mousemove', onMove);
-          window.addEventListener('mouseup', onEnd);
-
-          scratchCanvas.addEventListener('touchstart', onStart, { passive: false });
-          scratchCanvas.addEventListener('touchmove', onMove, { passive: false });
-          scratchCanvas.addEventListener('touchend', onEnd);
-
-          if (tapRevealDateBtn) tapRevealDateBtn.addEventListener('click', revealDateCard);
-          if (resetScratchBtn) resetScratchBtn.addEventListener('click', paintMetallicGoldFoil);
-
-          paintMetallicGoldFoil();
-        }
-      } catch (err) {
-        console.warn('Scratch card setup notice:', err);
-      }
-
-      /* =====================================================================
-         4. SEQUENTIAL PHOTO GALLERY (1.jpg -> 8.jpg)
-         ===================================================================== */
-      try {
-        let photoList = ['1.jpg', '2.jpg', '3.jpg', '4.jpg', '5.jpg', '6.jpg', '7.jpg', '8.jpg'];
-        let currentIdx = 0;
-
-        const galleryPhoto = document.getElementById('galleryPhoto');
-        const photoCounterBadge = document.getElementById('photoCounterBadge');
-        const galleryDotsRow = document.getElementById('galleryDotsRow');
-        const prevPhotoBtn = document.getElementById('prevPhotoBtn');
-        const nextPhotoBtn = document.getElementById('nextPhotoBtn');
-        const photoFileInput = document.getElementById('photoFileInput');
-        const mediaStatusMsg = document.getElementById('mediaStatusMsg');
-
-        function makeRoyalFallbackSVG(indexNum) {
-          return 'data:image/svg+xml;utf8,' + encodeURIComponent(`
-            <svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
-              <defs>
-                <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#5C0A1A"/>
-                  <stop offset="100%" stop-color="#2D040C"/>
-                </linearGradient>
-              </defs>
-              <rect width="600" height="800" fill="url(#bg)"/>
-              <rect x="26" y="26" width="548" height="748" rx="22" fill="none" stroke="#F6E27A" stroke-opacity="0.55" stroke-width="2"/>
-              <text x="300" y="365" fill="#F6E27A" font-family="Georgia, serif" font-size="36" text-anchor="middle">Ayushi &amp; Mayank</text>
-              <text x="300" y="415" fill="#FFF8E7" font-family="sans-serif" font-size="17" letter-spacing="4" text-anchor="middle">FRAME ${indexNum} (${indexNum}.JPG)</text>
-              <text x="300" y="455" fill="#F6E27A" fill-opacity="0.75" font-family="sans-serif" font-size="13" text-anchor="middle">Tap "Attach Media" at top-left to load local photos</text>
-            </svg>
-          `);
-        }
-
-        if (galleryPhoto) {
-          galleryPhoto.onerror = function () {
-            const fallback = makeRoyalFallbackSVG(currentIdx + 1);
-            if (galleryPhoto.src !== fallback) {
-              galleryPhoto.src = fallback;
-            }
-          };
-        }
-
-        function updateDots() {
-          if (!galleryDotsRow) return;
-          galleryDotsRow.innerHTML = '';
-          photoList.forEach((_, i) => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.ariaLabel = `Photo ${i + 1}`;
-            btn.className = `h-1.5 rounded-full transition-all ${
-              i === currentIdx ? 'w-5 bg-[#F6E27A]' : 'w-1.5 bg-white/60'
-            }`;
-            btn.addEventListener('click', () => goToPhoto(i));
-            galleryDotsRow.appendChild(btn);
-          });
-        }
-
-        function goToPhoto(idx) {
-          if (!galleryPhoto) return;
-          currentIdx = (idx + photoList.length) % photoList.length;
-          galleryPhoto.style.opacity = '0.35';
-          setTimeout(() => {
-            galleryPhoto.src = photoList[currentIdx];
-            galleryPhoto.alt = `Ayushi and Mayank Photo ${currentIdx + 1}`;
-            if (photoCounterBadge) {
-              photoCounterBadge.textContent = `${currentIdx + 1} / ${photoList.length}`;
-            }
-            updateDots();
-            galleryPhoto.style.opacity = '1';
-          }, 140);
-        }
-
-        if (prevPhotoBtn) prevPhotoBtn.addEventListener('click', () => goToPhoto(currentIdx - 1));
-        if (nextPhotoBtn) nextPhotoBtn.addEventListener('click', () => goToPhoto(currentIdx + 1));
-
-        let slideTimer = setInterval(() => goToPhoto(currentIdx + 1), 3800);
-        [prevPhotoBtn, nextPhotoBtn].forEach((btn) => {
-          if (btn) {
-            btn.addEventListener('click', () => {
-              clearInterval(slideTimer);
-              slideTimer = setInterval(() => goToPhoto(currentIdx + 1), 4500);
-            });
-          }
+      for (let i = 0; i < count; i++) {
+        const angle = baseAngleRad + (Math.random() - 0.5) * spreadRad;
+        const speed = speedRange[0] + Math.random() * (speedRange[1] - speedRange[0]);
+        confettiParticles.push({
+          x: ox,
+          y: oy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: Math.random() * 7 + 5,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          shape: Math.random() > 0.35 ? 'ribbon' : 'sparkle',
+          rotation: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.22,
+          gravity: 0.23 + Math.random() * 0.08,
+          drag: 0.965,
+          alpha: 1,
+          decay: 0.007 + Math.random() * 0.005
         });
+      }
+    }
 
-        if (photoFileInput) {
-          photoFileInput.addEventListener('change', (e) => {
-            const selected = Array.from(e.target.files || []);
-            if (selected.length > 0) {
-              selected.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
-              photoList = selected.map((f) => URL.createObjectURL(f));
-              goToPhoto(0);
-              if (mediaStatusMsg) mediaStatusMsg.textContent = `Loaded ${selected.length} sequential photo(s)!`;
-            }
-          });
+    function animateConfetti() {
+      if (!confettiCtx) return;
+      confettiCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      for (let i = confettiParticles.length - 1; i >= 0; i--) {
+        const p = confettiParticles[i];
+        p.vx *= p.drag;
+        p.vy = p.vy * p.drag + p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rotation += p.rotSpeed;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0 || p.y > window.innerHeight + 30) {
+          confettiParticles.splice(i, 1);
+          continue;
         }
 
-        updateDots();
-      } catch (err) {
-        console.warn('Gallery setup notice:', err);
+        confettiCtx.save();
+        confettiCtx.globalAlpha = Math.max(0, p.alpha);
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate(p.rotation);
+        confettiCtx.fillStyle = p.color;
+
+        if (p.shape === 'ribbon') {
+          confettiCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.55);
+        } else {
+          confettiCtx.beginPath();
+          confettiCtx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
+          confettiCtx.fill();
+        }
+        confettiCtx.restore();
       }
 
-      /* =====================================================================
-         5. LIVE COUNTDOWN TIMER (February 5, 2027 20:00:00)
-         ===================================================================== */
+      if (confettiParticles.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+      }
+    }
+
+    function launchCelebrationConfetti() {
+      resizeConfettiCanvas();
+      // Center burst (80 particles) + Left & Right bursts (50 + 50 = 180 total particles)
+      spawnConfettiBurst(0.5, 0.52, 80, Math.PI * 1.15, -Math.PI / 2, [7, 16]);
+      spawnConfettiBurst(0.18, 0.58, 50, Math.PI * 0.8, -Math.PI * 0.36, [6, 15]);
+      spawnConfettiBurst(0.82, 0.58, 50, Math.PI * 0.8, -Math.PI * 0.64, [6, 15]);
+
+      if (!confettiAnimId) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      }
+    }
+
+    // =========================================================================
+    // 4. SCRATCH-TO-REVEAL WITH 20x10 GRID-CELL COVERAGE TRACKER
+    // =========================================================================
+    const scratchWrapper = document.getElementById('scratchWrapper');
+    const scratchCanvas = document.getElementById('scratchCanvas');
+    const coinIndicator = document.getElementById('coinIndicator');
+    const celebrationToast = document.getElementById('celebrationToast');
+    const revealBtn = document.getElementById('revealBtn');
+    const resetScratchBtn = document.getElementById('resetScratchBtn');
+    const ctx = scratchCanvas ? scratchCanvas.getContext('2d') : null;
+
+    const GRID_COLS = 20;
+    const GRID_ROWS = 10;
+    const TOTAL_CELLS = GRID_COLS * GRID_ROWS; // 200 cells
+    let gridCells = new Uint8Array(TOTAL_CELLS);
+    let scratchedCellCount = 0;
+
+    let isDrawing = false;
+    let isRevealed = false;
+    let lastPoint = null;
+    let scratchMoveCount = 0;
+    let toastTimeout = null;
+    let canvasCssWidth = 320;
+    let canvasCssHeight = 192;
+
+    function spawnFoilFlake(x, y) {
+      if (!scratchWrapper) return;
+      const flake = document.createElement('span');
+      flake.className = 'foil-flake';
+      flake.style.left = `${x}px`;
+      flake.style.top = `${y}px`;
+      flake.style.setProperty('--dx', `${(Math.random() - 0.5) * 36}px`);
+      scratchWrapper.appendChild(flake);
+      setTimeout(() => flake.remove(), 660);
+    }
+
+    function initScratchFoil() {
+      if (!scratchWrapper || !scratchCanvas || !ctx) return;
       try {
-        const eventTimestamp = new Date('2027-02-05T20:00:00+05:30').getTime();
-        const cdDays = document.getElementById('cdDays');
-        const cdHours = document.getElementById('cdHours');
-        const cdMinutes = document.getElementById('cdMinutes');
-        const cdSeconds = document.getElementById('cdSeconds');
+        isRevealed = false;
+        isDrawing = false;
+        lastPoint = null;
+        scratchMoveCount = 0;
 
-        function refreshCountdown() {
-          const diff = Math.max(0, eventTimestamp - Date.now());
-          const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-          const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-          const m = Math.floor((diff / (1000 * 60)) % 60);
-          const s = Math.floor((diff / 1000) % 60);
+        // Reset 20x10 coverage grid
+        gridCells = new Uint8Array(TOTAL_CELLS);
+        scratchedCellCount = 0;
 
-          if (cdDays) cdDays.textContent = String(d).padStart(2, '0');
-          if (cdHours) cdHours.textContent = String(h).padStart(2, '0');
-          if (cdMinutes) cdMinutes.textContent = String(m).padStart(2, '0');
-          if (cdSeconds) cdSeconds.textContent = String(s).padStart(2, '0');
+        scratchCanvas.style.opacity = '1';
+        scratchCanvas.style.pointerEvents = 'auto';
+        scratchWrapper.classList.remove('celebrate-card-pop');
+
+        if (celebrationToast) {
+          celebrationToast.classList.add('hidden');
+          celebrationToast.classList.remove('celebration-toast-show');
+        }
+        if (toastTimeout) {
+          clearTimeout(toastTimeout);
+          toastTimeout = null;
         }
 
-        refreshCountdown();
-        setInterval(refreshCountdown, 1000);
+        const rect = scratchWrapper.getBoundingClientRect();
+        canvasCssWidth = rect.width > 0 ? rect.width : 320;
+        canvasCssHeight = rect.height > 0 ? rect.height : 192;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        scratchCanvas.width = canvasCssWidth * dpr;
+        scratchCanvas.height = canvasCssHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Rich metallic gold foil gradient
+        const grad = ctx.createLinearGradient(0, 0, canvasCssWidth, canvasCssHeight);
+        grad.addColorStop(0, '#E8C76B');
+        grad.addColorStop(0.28, '#F8E6A8');
+        grad.addColorStop(0.55, '#C89B2B');
+        grad.addColorStop(0.82, '#F3DC96');
+        grad.addColorStop(1, '#B5861D');
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvasCssWidth, canvasCssHeight);
+
+        // Subtle brushed foil texture lines
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+        ctx.lineWidth = 1;
+        for (let y = 0; y < canvasCssHeight; y += 3) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(canvasCssWidth, y);
+          ctx.stroke();
+        }
+
+        // Inner foil frame
+        ctx.strokeStyle = 'rgba(122, 86, 10, 0.45)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(10, 10, canvasCssWidth - 20, canvasCssHeight - 20);
+
+        // Foil prompt label
+        ctx.fillStyle = '#5E3E05';
+        ctx.font = '600 13px Cinzel, serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('✦  SCRATCH GOLD FOIL  ✦', canvasCssWidth / 2, canvasCssHeight / 2);
       } catch (err) {
-        console.warn('Countdown setup notice:', err);
+        console.error('Error initializing scratch foil:', err);
       }
+    }
+
+    function getPointerPos(e) {
+      const rect = scratchCanvas.getBoundingClientRect();
+      if (rect.width > 0) canvasCssWidth = rect.width;
+      if (rect.height > 0) canvasCssHeight = rect.height;
+
+      const clientX = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches && e.touches.length ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    // Mark grid cells within the 20px brush radius and fire celebration at >= 50%
+    function markGridCoverage(x, y) {
+      if (isRevealed) return;
+      const brushRadius = 20;
+      const cellW = canvasCssWidth / GRID_COLS;
+      const cellH = canvasCssHeight / GRID_ROWS;
+
+      const minCol = Math.max(0, Math.floor((x - brushRadius) / cellW));
+      const maxCol = Math.min(GRID_COLS - 1, Math.floor((x + brushRadius) / cellW));
+      const minRow = Math.max(0, Math.floor((y - brushRadius) / cellH));
+      const maxRow = Math.min(GRID_ROWS - 1, Math.floor((y + brushRadius) / cellH));
+
+      for (let r = minRow; r <= maxRow; r++) {
+        for (let c = minCol; c <= maxCol; c++) {
+          const cellCenterX = (c + 0.5) * cellW;
+          const cellCenterY = (r + 0.5) * cellH;
+          const dx = cellCenterX - x;
+          const dy = cellCenterY - y;
+          if (dx * dx + dy * dy <= brushRadius * brushRadius) {
+            const idx = r * GRID_COLS + c;
+            if (gridCells[idx] === 0) {
+              gridCells[idx] = 1;
+              scratchedCellCount++;
+            }
+          }
+        }
+      }
+
+      if (scratchedCellCount / TOTAL_CELLS >= 0.50) {
+        completeReveal();
+      }
+    }
+
+    function scratchAt(pos) {
+      if (isRevealed || !ctx) return;
+      if (coinIndicator) {
+        coinIndicator.style.left = `${pos.x}px`;
+        coinIndicator.style.top = `${pos.y}px`;
+        coinIndicator.style.opacity = '1';
+      }
+
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 40;
+
+      ctx.beginPath();
+      if (lastPoint) {
+        ctx.moveTo(lastPoint.x, lastPoint.y);
+      } else {
+        ctx.moveTo(pos.x, pos.y);
+      }
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+
+      // Interpolate points along fast swipes so every rubbed grid cell is accurately counted
+      if (lastPoint) {
+        const dist = Math.hypot(pos.x - lastPoint.x, pos.y - lastPoint.y);
+        const steps = Math.max(1, Math.ceil(dist / 10));
+        for (let s = 1; s <= steps; s++) {
+          const t = s / steps;
+          markGridCoverage(
+            lastPoint.x + (pos.x - lastPoint.x) * t,
+            lastPoint.y + (pos.y - lastPoint.y) * t
+          );
+          if (isRevealed) break;
+        }
+      } else {
+        markGridCoverage(pos.x, pos.y);
+      }
+
+      lastPoint = pos;
+      scratchMoveCount++;
+      if (scratchMoveCount % 4 === 0) {
+        spawnFoilFlake(pos.x, pos.y);
+      }
+    }
+
+    function completeReveal() {
+      if (isRevealed) return;
+      isRevealed = true;
+      isDrawing = false;
+
+      if (scratchCanvas) {
+        scratchCanvas.style.opacity = '0';
+        scratchCanvas.style.pointerEvents = 'none';
+      }
+      if (coinIndicator) {
+        coinIndicator.style.opacity = '0';
+      }
+
+      // Bouncy spring pop & golden glow ring on the card
+      if (scratchWrapper) {
+        scratchWrapper.classList.remove('celebrate-card-pop');
+        void scratchWrapper.offsetWidth;
+        scratchWrapper.classList.add('celebrate-card-pop');
+      }
+
+      // Show celebratory pop-up toast banner
+      if (celebrationToast) {
+        celebrationToast.classList.remove('hidden', 'celebration-toast-show');
+        void celebrationToast.offsetWidth;
+        celebrationToast.classList.add('celebration-toast-show');
+        toastTimeout = setTimeout(() => {
+          celebrationToast.classList.add('hidden');
+          celebrationToast.classList.remove('celebration-toast-show');
+        }, 4500);
+      }
+
+      // Fire full-screen built-in HTML5 Canvas confetti burst
+      launchCelebrationConfetti();
+    }
+
+    // Unified mouse + iPhone Safari touch event listeners with scroll prevention
+    if (scratchCanvas) {
+      scratchCanvas.addEventListener('mousedown', (e) => {
+        isDrawing = true;
+        lastPoint = null;
+        scratchAt(getPointerPos(e));
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!isDrawing) return;
+        scratchAt(getPointerPos(e));
+      });
+      window.addEventListener('mouseup', () => {
+        if (!isDrawing) return;
+        isDrawing = false;
+        lastPoint = null;
+        if (coinIndicator) coinIndicator.style.opacity = '0';
+      });
+
+      scratchCanvas.addEventListener('touchstart', (e) => {
+        if (e.cancelable) e.preventDefault();
+        isDrawing = true;
+        lastPoint = null;
+        scratchAt(getPointerPos(e));
+      }, { passive: false });
+
+      scratchCanvas.addEventListener('touchmove', (e) => {
+        if (e.cancelable) e.preventDefault();
+        if (!isDrawing) return;
+        scratchAt(getPointerPos(e));
+      }, { passive: false });
+
+      scratchCanvas.addEventListener('touchend', () => {
+        isDrawing = false;
+        lastPoint = null;
+        if (coinIndicator) coinIndicator.style.opacity = '0';
+      });
+
+      scratchCanvas.addEventListener('touchcancel', () => {
+        isDrawing = false;
+        lastPoint = null;
+        if (coinIndicator) coinIndicator.style.opacity = '0';
+      });
+    }
+
+    if (revealBtn) revealBtn.addEventListener('click', completeReveal);
+    if (resetScratchBtn) resetScratchBtn.addEventListener('click', initScratchFoil);
+    window.addEventListener('resize', () => {
+      if (!isRevealed) initScratchFoil();
     });
+    initScratchFoil();
+
+    // =========================================================================
+    // 5. SEQUENTIAL PHOTO GALLERY (1.jpg - 8.jpg) WITH SVG FALLBACK
+    // =========================================================================
+    const photos = ['1.jpg', '2.jpg', '3.jpg', '4.jpg', '5.jpg', '6.jpg', '7.jpg', '8.jpg'];
+    let currentPhoto = 0;
+    const galleryImg = document.getElementById('galleryImg');
+    const photoCounter = document.getElementById('photoCounter');
+    const photoDots = document.getElementById('photoDots');
+
+    function fallbackPhotoSvg(indexNumber) {
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#641522"/>
+              <stop offset="100%" stop-color="#2A060D"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="800" fill="url(#g)"/>
+          <rect x="28" y="28" width="544" height="744" rx="24" fill="none" stroke="#D4AF37" stroke-opacity="0.6" stroke-width="2"/>
+          <text x="300" y="370" fill="#F5E3B3" font-family="Georgia, serif" font-size="36" text-anchor="middle">Ayushi &amp; Mayank</text>
+          <text x="300" y="420" fill="#FDFBF7" font-family="sans-serif" font-size="16" letter-spacing="4" text-anchor="middle">PHOTO ${indexNumber} (${indexNumber}.JPG)</text>
+        </svg>
+      `);
+    }
+
+    if (galleryImg) {
+      galleryImg.addEventListener('error', () => {
+        const svgFallback = fallbackPhotoSvg(currentPhoto + 1);
+        if (galleryImg.src !== svgFallback) {
+          galleryImg.src = svgFallback;
+        }
+      });
+    }
+
+    if (photoDots) {
+      photos.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.ariaLabel = `Go to photo ${idx + 1}`;
+        dot.className = `h-2 rounded-full transition-all cursor-pointer ${idx === 0 ? 'w-6 bg-crimson-900' : 'w-2 bg-crimson-900/30'}`;
+        dot.addEventListener('click', () => showPhoto(idx));
+        photoDots.appendChild(dot);
+      });
+    }
+
+    function showPhoto(index) {
+      currentPhoto = (index + photos.length) % photos.length;
+      if (galleryImg) {
+        galleryImg.style.opacity = '0.25';
+        setTimeout(() => {
+          galleryImg.src = photos[currentPhoto];
+          galleryImg.alt = `Ayushi and Mayank Photo ${currentPhoto + 1}`;
+          galleryImg.style.opacity = '1';
+        }, 180);
+      }
+      if (photoCounter) {
+        photoCounter.textContent = `${currentPhoto + 1} / ${photos.length}`;
+      }
+      if (photoDots) {
+        Array.from(photoDots.children).forEach((dot, idx) => {
+          dot.className = `h-2 rounded-full transition-all cursor-pointer ${idx === currentPhoto ? 'w-6 bg-crimson-900' : 'w-2 bg-crimson-900/30'}`;
+        });
+      }
+    }
+
+    const prevPhotoBtn = document.getElementById('prevPhotoBtn');
+    const nextPhotoBtn = document.getElementById('nextPhotoBtn');
+    if (prevPhotoBtn) prevPhotoBtn.addEventListener('click', () => showPhoto(currentPhoto - 1));
+    if (nextPhotoBtn) nextPhotoBtn.addEventListener('click', () => showPhoto(currentPhoto + 1));
+    setInterval(() => showPhoto(currentPhoto + 1), 4000);
+
+    // =========================================================================
+    // 6. LIVE COUNTDOWN TO 5 FEBRUARY 2027, 8:00 PM IST
+    // =========================================================================
+    const targetDate = new Date('2027-02-05T20:00:00+05:30').getTime();
+    function updateCountdown() {
+      try {
+        const now = Date.now();
+        const diff = Math.max(0, targetDate - now);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+        document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+      } catch (err) {
+        console.error('Error updating countdown:', err);
+      }
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
   </script>
 </body>
 </html>
